@@ -429,6 +429,31 @@
         font-weight: 600;
         padding: 0 6px;
       }
+      .import-box {
+        background: var(--accent-soft);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .import-box .import-row {
+        display: flex;
+        gap: 8px;
+      }
+      .import-box input {
+        flex: 1;
+        min-width: 0;
+      }
+      .import-box .btn {
+        white-space: nowrap;
+      }
+      #importStatus.error {
+        color: var(--danger);
+      }
+      #importStatus.ok {
+        color: var(--accent);
+      }
       .hint {
         font-size: 0.8rem;
         color: var(--muted);
@@ -689,6 +714,14 @@
           </button>
         </div>
         <div class="dlg-body form-grid">
+          <div class="import-box full" id="importBox">
+            <label for="importUrl">🌐 Import from a website <span class="hint">Paste a recipe link to fill in the form automatically</span></label>
+            <div class="import-row">
+              <input id="importUrl" type="text" inputmode="url" placeholder="https://www.example.com/best-brisket-recipe" autocomplete="off" />
+              <button type="button" class="btn primary" id="importBtn">Import</button>
+            </div>
+            <span class="hint" id="importStatus" aria-live="polite"></span>
+          </div>
           <label class="full"
             >Recipe name *<input
               name="title"
@@ -4455,6 +4488,9 @@
           f.elements.favorite.checked = !!data.favorite;
           showPhotoPreview(r?.photo || '');
           toggleJewishFields();
+          $('#importBox').hidden = !!r;
+          $('#importUrl').value = '';
+          setImportStatus('');
           $('#editDlg').showModal();
           f.elements.title.focus();
         }
@@ -4542,6 +4578,232 @@
         });
         $('#photoPreview').addEventListener('click', e => {
           if (e.target.id === 'removePhoto') { pendingPhoto = ''; $('#form').elements.photo.value = ''; showPhotoPreview(''); }
+        });
+
+        // ---------- import from a website ----------
+        // Most recipe sites embed schema.org "Recipe" data (JSON-LD) for Google; we read that.
+        // Browsers block reading other sites directly (CORS), and many recipe sites block bots,
+        // so after a direct try we go through reader/proxy services that fetch the page for us.
+        const PAGE_ROUTES = [
+          u => [u],
+          u => [`https://r.jina.ai/${u}`, { headers: { 'X-Return-Format': 'html' } }],
+          u => [`https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`],
+          u => [`https://api.codetabs.com/v1/proxy/?quest=${encodeURIComponent(u)}`],
+        ];
+        const IMAGE_ROUTES = [PAGE_ROUTES[0], PAGE_ROUTES[2]];
+        async function fetchVia(url, as = 'text') {
+          let lastErr;
+          for (const route of as === 'blob' ? IMAGE_ROUTES : PAGE_ROUTES) {
+            const [target, opts = {}] = route(url);
+            const ctl = new AbortController();
+            const timer = setTimeout(() => ctl.abort(), 25000);
+            try {
+              const res = await fetch(target, { ...opts, signal: ctl.signal });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              if (as === 'blob') {
+                const blob = await res.blob();
+                if (!blob.type.startsWith('image/')) throw new Error('Not an image');
+                return blob;
+              }
+              const html = await res.text();
+              if (!/ld\+json|schema\.org\/Recipe/i.test(html)) throw new Error('No recipe data');
+              return html;
+            } catch (e) { lastErr = e; }
+            finally { clearTimeout(timer); }
+          }
+          throw lastErr || new Error('Could not load page');
+        }
+
+        function setImportStatus(msg, kind = '') {
+          const el = $('#importStatus');
+          el.textContent = msg; el.className = 'hint ' + kind;
+        }
+
+        const decodeHtml = (() => {
+          const ta = document.createElement('textarea');
+          return s => {
+            // strip tags, then decode entities (often double-encoded on recipe sites)
+            let out = String(s ?? '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, ' ');
+            for (let i = 0; i < 2; i++) { ta.innerHTML = out; out = ta.value; }
+            return out.replace(/[ \t ]+/g, ' ').replace(/ *\n */g, '\n').trim();
+          };
+        })();
+        const asArray = v => v == null ? [] : Array.isArray(v) ? v : [v];
+        const hasType = (o, t) => asArray(o?.['@type']).some(x => String(x).toLowerCase() === t);
+
+        function findRecipe(node, depth = 0) {
+          if (!node || typeof node !== 'object' || depth > 8) return null;
+          if (Array.isArray(node)) { for (const n of node) { const r = findRecipe(n, depth + 1); if (r) return r; } return null; }
+          if (hasType(node, 'recipe')) return node;
+          for (const k of ['@graph', 'mainEntity', 'mainEntityOfPage', 'itemListElement', 'item']) {
+            const r = findRecipe(node[k], depth + 1); if (r) return r;
+          }
+          return null;
+        }
+
+        function isoToText(iso) {
+          const m = String(iso || '').match(/^P(?:(\d+)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:\d+(?:\.\d+)?S)?)?$/i);
+          if (!m) return '';
+          let mins = Math.round((+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0));
+          if (!mins) return '';
+          const h = Math.floor(mins / 60), mm = mins % 60;
+          return [h && `${h} hr`, mm && `${mm} min`].filter(Boolean).join(' ');
+        }
+
+        function instructionsToLines(ins) {
+          const out = [];
+          const walk = x => {
+            if (x == null) return;
+            if (typeof x === 'string') { decodeHtml(x).split('\n').forEach(l => l.trim() && out.push(l.trim())); return; }
+            if (Array.isArray(x)) { x.forEach(walk); return; }
+            if (hasType(x, 'howtosection')) {
+              if (x.name) out.push(decodeHtml(x.name).replace(/:?$/, ':'));
+              walk(x.itemListElement); return;
+            }
+            if (x.itemListElement) { walk(x.itemListElement); return; }
+            walk(x.text || x.name || '');
+          };
+          walk(ins);
+          return out;
+        }
+
+        function nameOf(v) {
+          return asArray(v).map(a => typeof a === 'string' ? a : a?.name).filter(Boolean).map(decodeHtml).join(', ');
+        }
+
+        function imageOf(v) {
+          for (const i of asArray(v)) {
+            const u = typeof i === 'string' ? i : i?.url || i?.contentUrl || i?.['@id'];
+            if (u && /^https?:/i.test(u)) return u;
+          }
+          return '';
+        }
+
+        function guessCategory(r, title) {
+          const hay = [title, nameOf(r.recipeCategory), nameOf(r.recipeCuisine), asArray(r.keywords).join(' ')].join(' ').toLowerCase();
+          const rules = [
+            ['thanksgiving', /thanksgiving|turkey|stuffing|cranberr/],
+            ['jewish', /jewish|passover|hanukkah|rosh hashanah|matzo|matzah|challah|latke|kugel|brisket/],
+            ['indian', /indian|curry|masala|tikka|dal\b|paneer|chutney|naan|biryani/],
+            ['chinese', /chinese|szechuan|sichuan|kung pao|lo mein|dumpling|stir[- ]fry/],
+            ['desserts', /dessert|cake|cookie|pie\b|brownie|tart\b|pudding|candy|frosting/],
+            ['breakfast', /breakfast|brunch|pancake|waffle|oatmeal|granola/],
+            ['breads', /bread|roll\b|rolls\b|bun\b|buns\b|biscuit|loaf|dough/],
+            ['soups', /soup|stew|chili|chowder|broth|bisque/],
+            ['sauces', /sauce|dressing|dip\b|salsa|marinade|gravy|condiment/],
+            ['sides', /salad|side dish|\bside\b|vegetable/],
+            ['mains', /main|dinner|entree|entrée|lunch/],
+          ];
+          return rules.find(([, re]) => re.test(hay))?.[0] || '';
+        }
+
+        const UNICODE_FRACS = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8',
+                                '⅜': '3/8', '⅝': '5/8', '⅞': '7/8', '⅕': '1/5', '⅙': '1/6' };
+        // "1½ cups" -> "1 1/2 cups" (so amounts can be scaled), and tidy "(, chopped)" / "((note))"
+        function tidyIngredient(s) {
+          return s
+            .replace(/(\d)?\s*([¼½¾⅓⅔⅛⅜⅝⅞⅕⅙])/g, (m, d, f) => (d ? d + ' ' : '') + UNICODE_FRACS[f])
+            .replace(/\(\s*,\s*/g, '(').replace(/\(\(([^()]*)\)\)/g, '($1)')
+            .replace(/\s+/g, ' ').trim();
+        }
+
+        function parseRecipePage(html, url) {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          let r = null;
+          for (const sc of doc.querySelectorAll('script[type="application/ld+json"]')) {
+            try { r = findRecipe(JSON.parse(sc.textContent.trim())); } catch { /* skip bad JSON */ }
+            if (r) break;
+          }
+          if (!r) {
+            // Fallback: schema.org microdata
+            const root = doc.querySelector('[itemtype*="schema.org/Recipe" i]');
+            if (!root) return null;
+            const prop = n => [...root.querySelectorAll(`[itemprop="${n}"]`)];
+            const val = el => el.getAttribute('content') || el.getAttribute('src') || el.textContent;
+            r = {
+              name: prop('name')[0] && val(prop('name')[0]),
+              recipeIngredient: [...prop('recipeIngredient'), ...prop('ingredients')].map(val),
+              recipeInstructions: prop('recipeInstructions').map(val),
+              recipeYield: prop('recipeYield')[0] && val(prop('recipeYield')[0]),
+              totalTime: prop('totalTime')[0] && val(prop('totalTime')[0]),
+              prepTime: prop('prepTime')[0] && val(prop('prepTime')[0]),
+              cookTime: prop('cookTime')[0] && val(prop('cookTime')[0]),
+              author: prop('author')[0] && val(prop('author')[0]),
+              image: prop('image')[0] && val(prop('image')[0]),
+            };
+          }
+
+          const title = decodeHtml(r.name || doc.querySelector('meta[property="og:title"]')?.content || doc.title);
+          const ingredients = asArray(r.recipeIngredient || r.ingredients).map(i => tidyIngredient(decodeHtml(i))).filter(Boolean);
+          const steps = instructionsToLines(r.recipeInstructions);
+
+          const total = isoToText(r.totalTime), prep = isoToText(r.prepTime), cook = isoToText(r.cookTime);
+          const parts = [prep && `${prep} prep`, cook && `${cook} cook`].filter(Boolean).join(' + ');
+          const time = total ? (parts ? `${total} (${parts})` : total) : parts;
+
+          const yields = asArray(r.recipeYield).map(y => decodeHtml(String(y)));
+          // Prefer the more descriptive yield ("24 cookies") over a bare number ("24")
+          const servings = yields.find(y => /\D/.test(y)) || yields[0] || '';
+
+          const host = new URL(url).hostname.replace(/^www\./, '');
+          const site = decodeHtml(doc.querySelector('meta[property="og:site_name"]')?.content || nameOf(r.publisher) || '');
+          const author = nameOf(r.author);
+          const who = [author, site && site !== author ? site : ''].filter(Boolean).join(', ');
+          const source = who ? `${who} (${host})` : host;
+
+          const description = decodeHtml(r.description || '');
+          const notes = [description, `Imported from ${url}`].filter(Boolean).join('\n\n');
+
+          // og:image is usually the full-size photo; schema images are often thumbnails
+          const og = doc.querySelector('meta[property="og:image"]')?.content || '';
+          const image = (/^https?:/i.test(og) && og) || imageOf(r.image);
+          return { title, ingredients, steps, time, servings, source, notes, image, category: guessCategory(r, title) };
+        }
+
+        async function importFromUrl() {
+          let url = $('#importUrl').value.trim();
+          if (!url) { setImportStatus('Paste a link to a recipe first.', 'error'); $('#importUrl').focus(); return; }
+          if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+          try { new URL(url); } catch { setImportStatus("That doesn't look like a web address.", 'error'); return; }
+
+          const btn = $('#importBtn');
+          btn.disabled = true; btn.textContent = 'Importing…';
+          setImportStatus('Loading the recipe page…');
+          try {
+            const html = await fetchVia(url);
+            const data = parseRecipePage(html, url);
+            if (!data || (!data.ingredients.length && !data.steps.length)) {
+              setImportStatus("Couldn't find a recipe on that page. Some sites don't share their recipe data — you can still copy and paste it in below.", 'error');
+              return;
+            }
+            const f = $('#form').elements;
+            f.title.value = data.title;
+            f.ingredients.value = data.ingredients.join('\n');
+            f.steps.value = data.steps.join('\n');
+            f.time.value = data.time;
+            f.servings.value = data.servings;
+            f.source.value = data.source;
+            f.notes.value = data.notes;
+            if (data.category) { f.category.value = data.category; toggleJewishFields(); }
+            setImportStatus('✓ Recipe imported! Look it over, make any changes, then press Save.', 'ok');
+
+            if (data.image) {
+              try {
+                pendingPhoto = await resizeImage(await fetchVia(data.image, 'blob'));
+              } catch {
+                pendingPhoto = data.image; // couldn't copy it — link to the site's photo instead
+              }
+              showPhotoPreview(pendingPhoto);
+            }
+          } catch (e) {
+            setImportStatus("Sorry, couldn't get a recipe from that page. Check the link — or the site may block importing, in which case copy and paste the recipe in below.", 'error');
+          } finally {
+            btn.disabled = false; btn.textContent = 'Import';
+          }
+        }
+        $('#importBtn').addEventListener('click', importFromUrl);
+        $('#importUrl').addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); importFromUrl(); }
         });
 
         $('#form').addEventListener('submit', e => {
