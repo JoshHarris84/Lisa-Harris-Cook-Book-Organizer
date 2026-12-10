@@ -558,7 +558,10 @@
       [data-cat="breakfast"]    { --cat: #6b7f12; --cat-soft: #eef3d6; }
       [data-cat="indian"]       { --cat: #b8560f; --cat-soft: #fbe7d4; }
       [data-cat="soups"]        { --cat: #3b4f9e; --cat-soft: #e6e9f8; }
+      [data-cat="drinks"]       { --cat: #b0324a; --cat-soft: #f9e0e5; }
+      [data-cat="kids"]         { --cat: #0a7ea8; --cat-soft: #dcf1f9; }
       [data-cat="desserts"]     { --cat: #a8326e; --cat-soft: #f8e1ec; }
+      [data-cat="tips"]         { --cat: #8a6d00; --cat-soft: #f7efcc; }
       [data-cat="other"]        { --cat: #6b6259; --cat-soft: #ece7e1; }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) [data-cat="jewish"]       { --cat: #8db4ec; --cat-soft: #23324a; }
@@ -571,7 +574,10 @@
         :root:not([data-theme="light"]) [data-cat="breakfast"]    { --cat: #c3d86e; --cat-soft: #2b3317; }
         :root:not([data-theme="light"]) [data-cat="indian"]       { --cat: #f2a463; --cat-soft: #3f2a17; }
         :root:not([data-theme="light"]) [data-cat="soups"]        { --cat: #9fb0ec; --cat-soft: #232a45; }
+        :root:not([data-theme="light"]) [data-cat="drinks"]       { --cat: #f2899c; --cat-soft: #3f1c23; }
+        :root:not([data-theme="light"]) [data-cat="kids"]         { --cat: #72cdf0; --cat-soft: #16313d; }
         :root:not([data-theme="light"]) [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
+        :root:not([data-theme="light"]) [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
         :root:not([data-theme="light"]) [data-cat="other"]        { --cat: #b8ada2; --cat-soft: #34302b; }
       }
       :root[data-theme="dark"] [data-cat="jewish"]       { --cat: #8db4ec; --cat-soft: #23324a; }
@@ -584,12 +590,17 @@
       :root[data-theme="dark"] [data-cat="breakfast"]    { --cat: #c3d86e; --cat-soft: #2b3317; }
       :root[data-theme="dark"] [data-cat="indian"]       { --cat: #f2a463; --cat-soft: #3f2a17; }
       :root[data-theme="dark"] [data-cat="soups"]        { --cat: #9fb0ec; --cat-soft: #232a45; }
+      :root[data-theme="dark"] [data-cat="drinks"]       { --cat: #f2899c; --cat-soft: #3f1c23; }
+      :root[data-theme="dark"] [data-cat="kids"]         { --cat: #72cdf0; --cat-soft: #16313d; }
       :root[data-theme="dark"] [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
+      :root[data-theme="dark"] [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
       :root[data-theme="dark"] [data-cat="other"]        { --cat: #b8ada2; --cat-soft: #34302b; }
 
       .tab[data-cat].active { color: var(--cat); border-bottom-color: var(--cat); }
       .tab[data-cat].active .count { background: var(--cat-soft); color: var(--cat); }
       .card[data-cat] { border-top: 5px solid var(--cat); }
+      .tips-list ul { padding-left: 1.2em; }
+      .tips-list li { margin-bottom: 10px; line-height: 1.5; }
       .card[data-cat]:hover { border-color: var(--cat); }
       .card[data-cat] .img { background-color: var(--cat-soft); }
       .card[data-cat] h3 { color: var(--cat); }
@@ -812,7 +823,10 @@
           { id: 'sides',     label: 'Sides & Salads', icon: '🥗' },
           { id: 'breads',    label: 'Breads',     icon: '🍞' },
           { id: 'sauces',    label: 'Sauces',     icon: '🥫' },
+          { id: 'drinks',    label: 'Drinks',     icon: '🍹' },
+          { id: 'kids',      label: 'Kids',       icon: '🧒' },
           { id: 'desserts',  label: 'Desserts',   icon: '🍰' },
+          { id: 'tips',      label: 'Tips & Guides', icon: '💡' },
           { id: 'other',     label: 'Other',      icon: '📝' },
         ];
         const HOLIDAYS = ['Shabbat', 'Rosh Hashanah', 'Yom Kippur Break-Fast', 'Sukkot', 'Hanukkah',
@@ -4955,6 +4969,388 @@
             notes: '*Original recipe used 1/2 cup honey mixed with 1 cup water, but it was found to be too sweet.',
             photo: '',
           },
+          {
+            id: "seed-tip-cranberries", favorite: false,
+            title: "Caring for Cranberries", category: 'tips',
+            source: "", time: '', servings: '',
+            ingredients: '',
+            steps: [
+              "Look for round, plump cranberries with smooth skin.",
+              "A 12-ounce bag (the most common size) yields 3 cups whole or 2 1/2 cups chopped berries.",
+              "Store cranberries in the refrigerator for up to 1 month, or in the freezer for up to 9 months.",
+              "Don't wash the berries until just before using them to keep them at their best.",
+              "The best way to chop cranberries is to use a food processor — they tend to roll away from you when you use a knife.",
+              "Don't bother to defrost frozen berries before using in a recipe.",
+            ].join('\n'),
+            notes: "",
+            photo: "photos/tip-cranberries.jpg",
+          },
+          {
+            id: "seed-tip-grains", favorite: false,
+            title: "Guide to Whole Grains", category: 'tips',
+            source: "", time: '', servings: '',
+            ingredients: '',
+            steps: [
+              "AMARANTH [AM-ah-ranth] — Was a principal food of the Aztecs. It has a slightly peppery, molasses-like flavor with a faint nuttiness. The grains (or seeds) are tiny, shiny, and can be yellow and black. They're so small that they seem almost lost when served alone as a side dish. But amaranth is good as a thickener in soups because, when cooked, it has a slightly gummy texture, like okra. Try amaranth flour, along with wheat berries, in Wheat Berry Bread.",
+              "BARLEY — Best known as an ingredient in beer and soup. Creamy and possessing a fairly neutral flavor when cooked, pearl barley is easy to serve in place of rice; because it's so starchy, pearl barley can be treated just like Arborio rice for risotto. Whole barley, with its protective layer of bran intact, plumps nicely when cooked. Barley flour, when toasted, has a strong nutty flavor; try adding it to breads. A great source of fiber: 1/2 cup of pearl barley offers more than 12 grams. (Comes as barley groats, pearl barley, and quick-cooking.)",
+              "BULGUR — Familiar to many of us through the Middle Eastern dishes tabbouleh and kibbeh. Bulgur is wheat that has been steamed whole, dried, then cracked, so it is essentially precooked and quick to prepare. It comes in three grinds — fine (#1), medium (#2), and coarse (#3). Fine and medium bulgurs are used for tabbouleh, and the coarse is good in pilafs. Bulgur, especially fine bulgur, needs only to be soaked to become tender, but it can also be cooked pilaf-style. You can find bulgur in Middle Eastern markets as well as natural foods stores.",
+              "GRANO [gra-NO] — Probably unfamiliar to most Americans, since it's a new product in the United States. Grano (Italian for \"grain\") is essentially polished durum wheat (a variety of wheat used to make pasta), and most reminiscent of barley. It has a golden hue and an appealing chewiness when cooked. Because the bran has been removed, the starch is more accessible, which means you can cook grano as you would Arborio rice for risotto. Or you can simmer it without stirring, which leaves the grains intact. It provides a nice combination of texture and neutral flavor. Use grano in soups, stews, salads, and other dishes in which you might use a small pasta such as orzo. (Available at sunnylandmills.com.)",
+              "KAMUT [kah-MOOT] — A primitive high-protein variety of wheat that takes its name from the ancient Egyptian word for wheat. Kamut berries are about twice the size of, but similar in flavor and texture to, wheat berries. Substitute kamut for wheat berries, and buy kamut flour to use in place of or alongside wheat flour.",
+              "SPELT — Another primitive form of wheat similar to kamut, it has become fashionable among restaurant chefs. Both kamut and spelt contain a more digestible form of gluten than that found in wheat, so people with an intolerance to wheat are often able to eat these grains.",
+              "OATS — Most widely available in rolled form. Steel-cut oats are cracked whole grain oats; when cooked, they are chewy. They're also called Irish oatmeal. A good source of fiber: 1/2 cup of steel-cut oats has 7.5 grams. You may also see oat groats or whole grain oats.",
+              "QUINOA [KEEN-wah] — Tastes wonderful and has a nice crunch. It's a good alternative to rice because of its lightness. Make more than enough because the leftovers are so useful. (Try it for breakfast with maple syrup and milk, add it to pancake and muffin batter, or mix it with potatoes for croquettes.) The tiny beige-colored seeds, about the size of pellets of couscous, cook in about 20 minutes. The only special handling required is to give it a good rinse before cooking; otherwise, the grains can be bitter. A good source of protein and fiber: 1/2 cup of quinoa has 14 grams of protein and 6 grams of fiber.",
+              "RYE — Most commonly seen as flour. Also available are whole rye berries, which are green and work nicely in salads. Rye berries are a lot like wheat berries, kamut berries, and other whole grains — chewy and neutral in flavor, they hold their shape when cooked. Like wheat berries, they can be added to breads. Rye is now often available rolled as well. Rolled rye cooks quickly and makes tasty breakfast cereals. Rye ferments easily, so it's not surprising that it's used to make whiskey.",
+              "WHEAT — The world's largest cereal grass crop, with thousands of varieties. Wheat berries are simply whole grain wheat. They are big, chewy, and take about an hour to cook. Once cooked, they can go in salads, soups, and in mixed-grain dishes. They are also great kneaded into bread, providing welcome texture. Wheat bran, the exterior layer of the grain, is rich in fiber.",
+              "BUYING AND STORING GRAINS — Many grains that once required a trip to a health or natural foods store are now at the supermarket; Arrowhead Mills and Bob's Red Mill are two commonly available brands. Grains — especially whole ones — have oils that eventually turn rancid. Shop at stores where the turnover seems high, and buy only what you plan to use within a few months. If you have space, it's best to refrigerate grains, but you still can't keep them forever. You can tell if they've lost their freshness by their smell — old grains, including flours, will have a stale odor.",
+            ].join('\n'),
+            notes: "Two printout pages (photo shows the Amaranth–Kamut page).",
+            photo: "photos/tip-grains.jpg",
+          },
+          {
+            id: "seed-tip-apples", favorite: false,
+            title: "Apple Varieties Guide", category: 'tips',
+            source: "Cooking Light, October 2002", time: '', servings: '',
+            ingredients: '',
+            steps: [
+              "BRAEBURN — Raw: sweet, spicy, tart/crisp. Cooked: slightly muted/juicy, crisp. Best: raw and cooked.",
+              "CAMEO — Raw: complex, deep/juicy, hearty. Cooked: not as good as raw/juicy, holds texture well. Best: raw and cooked.",
+              "EMPIRE — Raw: aromatic but slightly bland/crisp. Cooked: flat/does not hold texture well. Best: raw.",
+              "FUJI — Raw: sweet, ciderlike/crisp. Cooked: flat/dry. Best: raw.",
+              "GALA — Raw: very sweet/crisp. Cooked: lemony/crunchy-chewy. Best: raw.",
+              "GOLDEN DELICIOUS — Raw: wildflower, honey, grassy/juicy. Cooked: cloying/soft. Best: raw.",
+              "GRANNY SMITH — Raw: very tart, lemony/very crisp. Cooked: mellowed tartness/juicy, firm. Best: cooked.",
+              "JONAGOLD — Raw: tangy, sweet, gingery/pearlike. Cooked: flat/squishy. Best: raw.",
+              "McINTOSH — Raw: wine-cherry, old-fashioned apple flavor/a bit mealy. Cooked: honey/falls apart. Best: raw.",
+              "PINK LADY — Raw: complex, perfumy, tangy/very firm. Cooked: tangy/dry, crunchy. Best: raw and cooked.",
+              "RED DELICIOUS — Raw: sugary with thick, bitter skin/semifirm. Cooked: sweet, flat/mushy. Best: raw.",
+              "ROME — Raw: slightly sweet/a bit dry. Cooked: very sweet/soft, cooks down a lot. Best: cooked.",
+            ].join('\n'),
+            notes: "From the Cooking Light \"Apple Pageant U.S.A.\" — 12 common supermarket apples, tasted raw in slices and baked in a basic crisp, each scored 1 to 5.\n\nBEST OVERALL (\"Miss Apple U.S.A.\"): Braeburn (4.5) — rich, juicy, and great both raw and cooked. Runners-up: Pink Lady (4.25), Granny Smith (4.24), Cameo (4.09).\n\nBEST RAW: Pink Lady — firm, crisp, and tart-perfumy; great for eating out of hand, packing in a lunch, or a fruit tray, since it doesn't discolor quickly after slicing. Braeburn, Cameo, and Fuji also scored well.\n\nBEST COOKED: Granny Smith — stays tart, juicy, and crisp after baking; a natural for apple pie, cobbler, and applesauce. Braeburn also holds its texture, juiciness, and sweetness when cooked.\n\nBEST LOOKING: Gala — hefty size and pink-orange striping, perfect for a fruit bowl. Pink Lady came in a close second.",
+            photo: "photos/tip-apples.jpg",
+          },
+          {
+            id: "seed-tip-nutbutter", favorite: false,
+            title: "Nut Butter Primer", category: 'tips',
+            source: "", time: '', servings: '',
+            ingredients: '',
+            steps: [
+              "CASHEW — The smooth butter forms after about 2 minutes of processing. It is ideal for sandwiches. Try it with avocado and other vegetables in a pita, or substitute it for tahini when you make hummus.",
+              "ALMOND — Roasted whole almonds have skins that will fleck the butter. When the almonds start to come away from the sides of the food processor, the butter is ready. Slivered, toasted almonds take about 3 1/2 minutes to form a butter, but roasted whole almonds have additional oil and will be ready in just 2 1/2 minutes. This mild, sweet butter is adaptable in sweet and savory dishes. Try almond butter on a sandwich with apples and brie or Gouda cheese.",
+              "MACADAMIA — Hands down, the favorite nut butter. Because of macadamias' high fat content, the nuts grind into a butter too thin for spreading on bread in just 2 minutes. Chill to thicken it. Its buttery flavor is great for desserts.",
+              "HAZELNUT — This grainy, thick butter with brown specks is fruity and naturally sweet. Processing takes about 2 1/2 minutes. Bags of chopped nuts have few skins, so don't worry about removing them. If nuts are whole, toast them in a 400° oven for 5 minutes or until they look shiny and the skins begin to loosen; rub them in a dishtowel to remove skins. Mix a 1-to-1 ratio of chocolate syrup and hazelnut butter for a delicious spread that's great on toasted honey wheat bread with bananas or on apple wedges.",
+              "PECAN — With a rich, hearty flavor that stands up well, pecan butter is great over meats. Pecans process into butter in about a minute. The loose paste spreads easily, but skins give it a slightly bitter aftertaste, so it's best for recipes.",
+              "PEANUT — Use plain roasted peanuts, rather than dry-roasted peanuts, which are seasoned with paprika, garlic, and onion powder. This smooth nut butter has a distinctive fresh peanut flavor and the nuts take about 2 minutes to process. It is lighter in color than commercial peanut butters and grainier than commercial hydrogenated brands.",
+              "PISTACHIO — A very dry, crumbly butter; it's best combined with something else, like softened cream cheese. Cream cheese–pistachio spread is nice on French or egg bread. It takes about 3 1/2 to 4 minutes to grind into butter. It tends to clump during processing.",
+              "WALNUT — Like pecan butter, this soft, oily butter is ready in about a minute. It, too, has a bitter aftertaste from the skins, making it good for recipes but not on sandwiches. Walnut halves are expensive, so look for pieces.",
+            ].join('\n'),
+            notes: "Make any of these by processing the nuts in a food processor until smooth.",
+            photo: "photos/tip-nutbutter.jpg",
+          },
+          {
+            id: "seed-tip-placesetting", favorite: false,
+            title: "A Formal Place Setting", category: 'tips',
+            source: "Emily Mitchell (Emily Post\u2013approved)", time: '', servings: '',
+            ingredients: '',
+            steps: [
+              "FLATWARE — Simply put, work from the outside in. Starting from the outside left: the fish or appetizer fork, the meat fork, and the salad fork. Starting from the outside right: the shellfish fork, the soup or melon spoon, the meat knife, and the dinner knife. If more than three courses are served before dessert, utensils should be brought in to accompany each dish.",
+              "SERVICE PLATE — Food never touches this plate directly but rests in a smaller bowl or plate placed on top of it. The plate is removed after the first course.",
+              "NAPKIN — If the first course is placed on the service plate before diners take to the table, the napkin will lie to the left of the forks. Otherwise, it will be folded on the service plate.",
+              "BREAD-AND-BUTTER PLATE AND KNIFE — An optional addition to the place setting, but seen more commonly now that many people prefer to butter their bread and enjoy it throughout the meal. The plate is placed above the forks, with the knife laid diagonally across it.",
+              "DESSERT FORK AND SPOON — The most formal occasions require that these utensils arrive with the dessert plate. A less formal but equally acceptable code allows the fork and spoon to rest above the service plate.",
+              "GLASSES — Although they're used less often these days, four glasses are customary in formal dining. In order of use, from left to right: the water goblet, the Champagne glass, the white or red wineglass, and the sherry or dessert wineglass.",
+            ].join('\n'),
+            notes: "A meal should be a pleasant experience of food savored and conversation enjoyed — here's a cheat sheet for which fork is for the salad and which knife butters your bread.",
+            photo: "photos/tip-placesetting.jpg",
+          },
+          {
+            id: 'seed-salt-dough', favorite: false,
+            title: 'Salt Dough', category: 'kids',
+            source: 'Mom', time: 'About 1 hr 15 min (plus kneading)', servings: '',
+            ingredients: [
+              '4 cups flour',
+              '1 cup salt',
+              '1 1/2 cups water',
+              '1 Tbsp. salad oil',
+            ].join('\n'),
+            steps: [
+              'Mix flour and salt.',
+              'Add water and oil slowly in mixer — 5 min.',
+              'Knead a long time.',
+              'To store, keep in a Zip-loc bag — doubled.',
+              'Roll to 1/2 inch and cut out shapes.',
+              'Press a paper clip into the back (for hanging).',
+              'Bake at 350°F for one hour.',
+            ].join('\n'),
+            notes: 'A craft dough for making ornaments and keepsakes — not for eating.',
+            photo: 'photos/saltdough.jpg',
+          },
+          {
+            id: "seed-spice-tea", favorite: false,
+            title: "Spice Tea (Mix)", category: 'drinks',
+            source: "", time: "5 min", servings: "",
+            ingredients: [
+              "14 oz. Tang",
+              "1 cup instant tea",
+              "2/3 to 1 cup sugar",
+              "1 small pkg. presweetened Wyler's lemonade",
+              "1 tsp. nutmeg",
+              "1 tsp. cinnamon",
+              "1 tsp. ground cloves",
+              "OR 2 tsp. pumpkin pie spice as a substitute for the individual spices",
+            ].join('\n'),
+            steps: [
+              "Mix all ingredients together well.",
+              "Store in an airtight container.",
+              "To serve, stir 2–3 heaping teaspoons into a mug of hot water.",
+            ].join('\n'),
+            notes: "The printout lists only the ingredients — the serving amount (2–3 tsp per mug of hot water) is the usual amount for this kind of mix; adjust to taste.",
+            photo: 'photos/spicetea.jpg',
+          },
+          {
+            id: "seed-teos-punch", favorite: false,
+            title: "Téo's Punch", category: 'drinks',
+            source: "", time: "10 min", servings: "10 (about 1 cup each)",
+            ingredients: [
+              "2 cups apple juice",
+              "2 (6-ounce) cans pineapple juice",
+              "1 (12-ounce) can thawed cranberry juice concentrate, undiluted",
+              "1 (6-ounce) can thawed orange juice concentrate, undiluted",
+              "4 cups club soda, chilled",
+            ].join('\n'),
+            steps: [
+              "Combine first 4 ingredients; stir until blended.",
+              "Add soda just before serving.",
+              "Serve over ice.",
+            ].join('\n'),
+            notes: "This simple punch is inspired by a former coworker's recipe. Add some rum for a decidedly adult enhancement.\n\nPer serving: 134 calories; fat 0.1g; protein 0.6g; carb 33.4g; fiber 0.3g; sodium 23mg.",
+            photo: 'photos/drinks-punchpage.jpg',
+          },
+          {
+            id: "seed-cranberry-limeade", favorite: false,
+            title: "Cranberry Limeade", category: 'drinks',
+            source: "", time: "5 min", servings: "12",
+            ingredients: [
+              "3 cups cranberry juice cocktail",
+              "2 cans (6 oz each) frozen limeade concentrate",
+              "2 bottles (20 oz each) sparkling water",
+              "Lime wedges",
+              "Cranberries",
+              "Sugar, for garnish",
+            ].join('\n'),
+            steps: [
+              "Combine the cranberry juice cocktail and limeade concentrate; stir until the concentrate dissolves.",
+              "Add the sparkling water just before serving.",
+              "Garnish: spear a cranberry and a lime wedge and roll in sugar to add a sweet garnish!",
+            ].join('\n'),
+            notes: "You may also substitute sparkling wine or dry Champagne for the sparkling water.",
+            photo: 'photos/drinks-punchpage.jpg',
+          },
+          {
+            id: "seed-strawberry-kiwi-smoothie", favorite: false,
+            title: "Strawberry-Kiwi Smoothie", category: 'drinks',
+            source: "", time: "5 min", servings: "4 (1 cup each)",
+            ingredients: [
+              "1 cup frozen unsweetened whole strawberries",
+              "1 cup low-fat vanilla soy milk",
+              "2 tsp. honey",
+              "1/2 tsp. vanilla extract",
+              "3 peeled kiwifruit, halved",
+              "3 firm bananas, peeled and halved",
+            ].join('\n'),
+            steps: [
+              "Place all ingredients in a blender; process until smooth.",
+              "Chill thoroughly.",
+            ].join('\n'),
+            notes: "The strawberries and kiwi provide your daily need for vitamin C. You can use frozen blueberries, raspberries, or blackberries in place of the strawberries.\n\nPer serving: 176 calories; fat 1.4g; protein 2.9g; carb 42.2g; fiber 3.9g; sodium 26mg.",
+            photo: 'photos/drinks-punchpage.jpg',
+          },
+          {
+            id: "seed-baurs-pink-lady-soda", favorite: false,
+            title: "Baur's Pink Lady Soda", category: 'drinks',
+            source: "Zach — 3rd grade Study of Denver", time: "5 min", servings: "1",
+            ingredients: [
+              "1–2 Tbsp. grenadine",
+              "1 cup vanilla ice cream",
+              "1 Tbsp. milk",
+              "7-Up",
+            ].join('\n'),
+            steps: [
+              "Put grenadine in the bottom of a cup.",
+              "Add a large scoop of ice cream.",
+              "Pour milk into the cup.",
+              "Fill the cup with 7-Up.",
+              "Enjoy the pink, frothy Pink Lady!",
+            ].join('\n'),
+            notes: "From Zach's 3rd grade Study of Denver — Baur's was a famous old Denver candy store and soda fountain (est. 1872).",
+            photo: 'photos/pinklady.jpg',
+          },
+          {
+            id: "seed-fresh-start-juice", favorite: false,
+            title: "Fresh Start Juice", category: 'drinks',
+            source: "", time: "10 min", servings: "",
+            ingredients: [
+              "2 medium apples (3\" dia)",
+              "3 medium carrots",
+              "4 large celery stalks (11\"–12\" long)",
+            ].join('\n'),
+            steps: [
+              "Process all ingredients in a juicer.",
+              "Shake or stir and serve.",
+            ].join('\n'),
+            notes: "A great juice to start with for those easing into juicing who aren't quite ready for the deep-colored juices. If you need it even sweeter, just add another apple. Just because it's a \"beginner juice\" doesn't mean it's not as good for you — this juice is great for you!",
+            photo: 'photos/freshstart.jpg',
+          },
+          {
+            id: "seed-smoothie-ideas", favorite: false,
+            title: "Smoothie Ideas (8 Combos)", category: 'drinks',
+            source: "Williams-Sonoma", time: "5 min", servings: "",
+            ingredients: '',
+            steps: [
+              "COCOA PEANUT BUTTER — Almond milk + cocoa powder + peanut butter + banana",
+              "KALE CUCUMBER APPLE — Grapes + citrus + cucumber + apple + kale + romaine + parsley",
+              "PINEAPPLE MANGO — Mango + pineapple + orange juice",
+              "BERRY YOGURT — Strawberries + raspberries + blueberries + Greek yogurt + almond milk",
+              "BANANA PINEAPPLE — Banana + pineapple + coconut water",
+              "TROPICAL BERRY — Strawberries + raspberries + mango + orange juice",
+              "BANANA PEANUT BUTTER — Banana + peanut butter + skim milk + honey",
+              "BLUEBERRY YOGURT — Blueberries + yogurt + skim milk + banana",
+            ].join('\n'),
+            notes: "Ingredient combinations from a Williams-Sonoma catalog page (no amounts given). Blend each combo until smooth. Full recipes were at williams-sonoma.com/juicing.",
+            photo: 'photos/smoothieideas.jpg',
+          },
+          {
+            id: "seed-mango-mint-rum-slush", favorite: false,
+            title: "Mango-Mint-Rum Slush", category: 'drinks',
+            source: "", time: "1 hr 10 min (includes freezing)", servings: "4 (about 1 cup each)",
+            ingredients: [
+              "3 cups coarsely chopped peeled mango",
+              "1 cup ice cubes",
+              "1 cup mango nectar",
+              "3/4 cup white rum",
+              "1/4 cup fresh lime juice",
+              "2 Tbsp. sugar",
+              "1 Tbsp. chopped fresh mint",
+            ].join('\n'),
+            steps: [
+              "Place mango in freezer for 1 hour.",
+              "Combine mango, ice cubes, and remaining ingredients in a blender; process until smooth.",
+              "Serve immediately.",
+            ].join('\n'),
+            notes: "Fresh mint brightens the flavor of this cooler. Contains alcohol.\n\nPer serving: 242 calories; fat 0.4g; protein 0.8g; carb 34.8g; fiber 2.4g; sodium 5mg.",
+            photo: 'photos/mangoslush.jpg',
+          },
+          {
+            id: "seed-drink-your-greens-juice", favorite: false,
+            title: "Drink Your Greens Juice", category: 'drinks',
+            source: "Modified from My Juice Cleanse", time: "10 min", servings: "",
+            ingredients: [
+              "6 kale leaves",
+              "1 cucumber",
+              "2 apples",
+              "1/2 lemon",
+              "1/2\" piece of ginger, peeled",
+            ].join('\n'),
+            steps: [
+              "Wash everything.",
+              "Core the apples, leaving the skins on.",
+              "Put everything in the juicer. Enjoy!",
+            ].join('\n'),
+            notes: "This juice is vividly green in both color and flavor. The cucumber thins it out some, and the apples give it a hint of sweetness.",
+            photo: 'photos/juices.jpg',
+          },
+          {
+            id: "seed-carrot-ginger-juice", favorite: false,
+            title: "Carrot-Ginger Juice", category: 'drinks',
+            source: "Peace of Art Cafe, Del Norte, Colorado", time: "15 min", servings: "",
+            ingredients: [
+              "2 lbs organic carrots",
+              "4 apples",
+              "1 lime",
+              "1 piece of fresh ginger, about a 1\" cube",
+            ].join('\n'),
+            steps: [
+              "Scrub the carrots and remove the tops (you can use them in another juice drink, if you want to experiment).",
+              "Wash the apples and remove the cores (the seeds are a little bitter), but leave the skins on.",
+              "Cut the peel off the lime, and peel the ginger.",
+              "Juice the soft items first, then the harder ones: the lime first, then the apples, ginger, and finally the carrots.",
+            ].join('\n'),
+            notes: "\"My favorite vegetable juice recipe.\" The sweetness of the carrots and apples is balanced by the tartness of the lime and the slightly spicy zing of ginger.",
+            photo: 'photos/juices.jpg',
+          },
+          {
+            id: "seed-jamba-caribbean-passion", favorite: false,
+            title: "Caribbean Passion Smoothie (Jamba Juice copycat)", category: 'drinks',
+            source: "Jamba Juice copycat", time: "5 min", servings: "",
+            ingredients: [
+              "Passion fruit mango juice",
+              "Orange sherbet",
+              "Milk",
+              "Strawberries",
+              "Peaches",
+            ].join('\n'),
+            steps: [
+              "Blend all ingredients with ice until smooth.",
+            ].join('\n'),
+            notes: "The printout lists only the ingredients, with no amounts — add to taste.",
+            photo: 'photos/jamba-mojitos.jpg',
+          },
+          {
+            id: "seed-razzmatazz", favorite: false,
+            title: "Razzmatazz Smoothie", category: 'drinks',
+            source: "Jamba Juice copycat", time: "5 min", servings: "",
+            ingredients: [
+              "1 cup raspberries, fresh or frozen",
+              "1 cup sliced strawberries",
+              "1/2 sliced banana",
+              "2 cups raspberry sherbet or sorbet (about 3 large scoops)",
+              "1 1/2 cups ice",
+            ].join('\n'),
+            steps: [
+              "Blend all ingredients until smooth.",
+            ].join('\n'),
+            notes: "",
+            photo: 'photos/jamba-mojitos.jpg',
+          },
+          {
+            id: "seed-mojitos", favorite: false,
+            title: "Mojitos (Pitcher)", category: 'drinks',
+            source: "", time: "15 min", servings: "",
+            ingredients: [
+              "1 bunch fresh mint, cleaned",
+              "1 cup sugar",
+              "3 lemons, juiced",
+              "5–6 limes, juiced",
+              "Ice cubes",
+              "1 (750 ml) bottle light rum",
+              "1 liter club soda",
+            ].join('\n'),
+            steps: [
+              "In a large pitcher, muddle mint sprigs with sugar and lemon and lime juices until well combined.",
+              "Add ice, rum, and club soda and stir together.",
+              "Pour into glasses, straining out the mint. Enjoy!",
+            ].join('\n'),
+            notes: "Make sure to have an actual muddler to muddle the lemons and limes. If you prefer all limes, you can do that too.",
+            photo: 'photos/jamba-mojitos.jpg',
+          },
+          {
+            id: "seed-mean-green-juice", favorite: false,
+            title: "Mean Green Juice", category: 'drinks',
+            source: "", time: "10 min", servings: "",
+            ingredients: [
+              "2 medium Granny Smith apples (3\" dia)",
+              "4 large celery stalks (11\"–12\" long)",
+              "1 cucumber (8 1/4\")",
+              "1 thumb ginger (1\" dia)",
+              "6 kale leaves (8\"–12\")",
+              "1/2 lemon (2 3/8\" dia)",
+            ].join('\n'),
+            steps: [
+              "Process all ingredients in a juicer.",
+              "Shake or stir and serve.",
+            ].join('\n'),
+            notes: "",
+            photo: 'photos/meangreen.jpg',
+          },
         ];
 
         const $ = s => document.querySelector(s);
@@ -5146,6 +5542,7 @@
               ${r.source ? `<span>👤 From ${esc(r.source)}</span>` : ''}
             </div>
             <div class="tags" style="margin-top:8px">${jewishTags(r)}</div>
+            ${c.id === 'tips' && !ing.length ? `<div class="tips-list"><h3>Tips</h3><ul>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : `
             <div class="view-cols">
               <div>
                 <div class="ing-head"><h3>Ingredients</h3>${ing.length ? `
@@ -5157,7 +5554,7 @@
                 ${ing.length ? `<ul class="ing" id="vIng"></ul><p class="hint">Tap an ingredient to check it off.</p>` : '<p class="hint">None listed.</p>'}
               </div>
               <div><h3>Directions</h3>${steps.length ? `<ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : '<p class="hint">None listed.</p>'}</div>
-            </div>
+            </div>`}
             ${r.notes ? `<div class="notes"><strong>Notes</strong><br>${esc(r.notes)}</div>` : ''}`;
           renderScaled(r);
           $('#vFav').textContent = r.favorite ? '★ Favorited' : '☆ Favorite';
@@ -5400,6 +5797,8 @@
             ['jewish', /jewish|passover|hanukkah|rosh hashanah|matzo|matzah|challah|latke|kugel|brisket/],
             ['indian', /indian|curry|masala|tikka|dal\b|paneer|chutney|naan|biryani/],
             ['chinese', /chinese|szechuan|sichuan|kung pao|lo mein|dumpling|stir[- ]fry/],
+            ['drinks', /\bdrinks?\b|beverage|cocktail|smoothie|lemonade|punch\b|sangria|mocktail|\btea\b|cider\b|eggnog|milkshake/],
+            ['kids', /\bkids?\b|kid-friendly|kid friendly|children|toddler|lunchbox/],
             ['desserts', /dessert|cake|cookie|pie\b|brownie|tart\b|pudding|candy|frosting/],
             ['breakfast', /breakfast|brunch|pancake|waffle|oatmeal|granola/],
             ['breads', /bread|roll\b|rolls\b|bun\b|buns\b|biscuit|loaf|dough/],
