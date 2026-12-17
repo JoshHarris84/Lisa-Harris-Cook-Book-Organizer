@@ -67,6 +67,54 @@
           -apple-system,
           sans-serif;
       }
+      /* Decorative background: warm glows + faint kitchen-doodle pattern */
+      :root {
+        --glow-1: rgba(245, 170, 110, 0.35);
+        --glow-2: rgba(31, 78, 140, 0.16);
+        --glow-3: rgba(200, 120, 160, 0.18);
+        --doodle-opacity: 0.07;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --glow-1: rgba(224, 160, 96, 0.14);
+          --glow-2: rgba(141, 180, 236, 0.12);
+          --glow-3: rgba(200, 120, 160, 0.1);
+          --doodle-opacity: 0.06;
+        }
+      }
+      :root[data-theme="dark"] {
+        --glow-1: rgba(224, 160, 96, 0.14);
+        --glow-2: rgba(141, 180, 236, 0.12);
+        --glow-3: rgba(200, 120, 160, 0.1);
+        --doodle-opacity: 0.06;
+      }
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      body::before {
+        background:
+          radial-gradient(40vw 40vw at 8% 12%, var(--glow-1), transparent 70%),
+          radial-gradient(45vw 45vw at 95% 30%, var(--glow-2), transparent 70%),
+          radial-gradient(50vw 40vw at 30% 100%, var(--glow-3), transparent 70%);
+        animation: bg-drift 30s ease-in-out infinite alternate;
+      }
+      body::after {
+        opacity: var(--doodle-opacity);
+        background-size: 220px 220px;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='rgb(120,80,40)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(30 22) rotate(-25)'><ellipse cx='0' cy='0' rx='9' ry='13'/><path d='M0 13 L0 52'/></g><g transform='translate(150 40) rotate(20)'><path d='M0 0 L0 22'/><path d='M0 22 C-14 30 -14 60 0 66 C14 60 14 30 0 22'/><path d='M0 22 C-6 34 -6 56 0 66 C6 56 6 34 0 22'/></g><g transform='translate(60 140) rotate(15)'><path d='M0 50 C4 30 6 15 0 0'/><path d='M2 36 C14 32 18 22 16 14 C8 16 3 24 2 36'/><path d='M3 22 C-9 18 -13 8 -11 0 C-3 2 2 10 3 22'/></g><g transform='translate(170 140) rotate(-15)'><path d='M-7 0 L-7 14 M0 0 L0 14 M7 0 L7 14'/><path d='M-7 14 C-7 22 7 22 7 14'/><path d='M0 20 L0 54'/></g><circle cx='110' cy='105' r='3'/><circle cx='200' cy='95' r='2'/><circle cx='20' cy='95' r='2'/><path d='M100 200 l6 -6 l6 6 l-6 6 z'/></svg>");
+      }
+      @keyframes bg-drift {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(-3vw, 2vh, 0) scale(1.08); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before { animation: none; }
+      }
       h1,
       h2,
       h3 {
@@ -652,6 +700,10 @@
         body {
           background: #fff;
           color: #000;
+        }
+        body::before,
+        body::after {
+          display: none;
         }
       }
     </style>
