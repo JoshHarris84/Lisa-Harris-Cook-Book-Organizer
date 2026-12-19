@@ -496,11 +496,23 @@
       .import-box .btn {
         white-space: nowrap;
       }
-      #importStatus.error {
+      #importStatus.error, #scanStatus.error {
         color: var(--danger);
       }
-      #importStatus.ok {
+      #importStatus.ok, #scanStatus.ok {
         color: var(--accent);
+      }
+      .import-box[hidden] {
+        display: none;
+      }
+      .import-box .scan-btn {
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+      }
+      .import-box .scan-btn.busy {
+        opacity: 0.6;
+        pointer-events: none;
       }
       .hint {
         font-size: 0.8rem;
@@ -784,6 +796,15 @@
               <button type="button" class="btn primary" id="importBtn">Import</button>
             </div>
             <span class="hint" id="importStatus" aria-live="polite"></span>
+          </div>
+          <div class="import-box full" id="scanBox">
+            <label for="scanInput">📷 Scan a recipe photo <span class="hint">Take a picture of a recipe card, clipping or cookbook page and we'll type it in for you</span></label>
+            <div class="import-row">
+              <label class="btn primary scan-btn">Take or choose photo
+                <input id="scanInput" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+            <span class="hint" id="scanStatus" aria-live="polite"></span>
           </div>
           <label class="full"
             >Recipe name *<input
@@ -8170,6 +8191,9 @@
           $('#importBox').hidden = !!r;
           $('#importUrl').value = '';
           setImportStatus('');
+          $('#scanBox').hidden = !!r;
+          $('#scanInput').value = '';
+          setScanStatus('');
           $('#editDlg').showModal();
           f.elements.title.focus();
         }
@@ -8486,6 +8510,173 @@
         $('#importBtn').addEventListener('click', importFromUrl);
         $('#importUrl').addEventListener('keydown', e => {
           if (e.key === 'Enter') { e.preventDefault(); importFromUrl(); }
+        });
+
+        // ---------- scan a recipe photo ----------
+        // Text recognition runs right in the browser with Tesseract.js (free, no account);
+        // the photo never leaves the phone. The library (~10 MB the first time) loads on first use.
+        function setScanStatus(msg, kind = '') {
+          const el = $('#scanStatus');
+          el.textContent = msg; el.className = 'hint ' + kind;
+        }
+
+        let tesseractLoading;
+        function loadTesseract() {
+          if (window.Tesseract) return Promise.resolve(window.Tesseract);
+          return tesseractLoading ||= new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = () => resolve(window.Tesseract);
+            s.onerror = () => { tesseractLoading = null; reject(new Error('load failed')); };
+            document.head.appendChild(s);
+          });
+        }
+
+        // Big, grayscale, slightly higher-contrast copy of the photo reads more accurately.
+        function prepareForOcr(file, max = 2200) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            img.onload = () => {
+              const scale = Math.min(1, max / Math.max(img.width, img.height));
+              const cv = document.createElement('canvas');
+              cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+              const ctx = cv.getContext('2d');
+              ctx.filter = 'grayscale(1) contrast(1.3)';
+              ctx.drawImage(img, 0, 0, cv.width, cv.height);
+              URL.revokeObjectURL(url);
+              resolve(cv);
+            };
+            img.onerror = reject;
+            img.src = url;
+          });
+        }
+
+        // Turn the recognized text into recipe fields. Printed recipes vary a lot, so this
+        // makes a best guess; the form is always there to fix things before saving.
+        function parseRecipeText(text) {
+          const fixLine = l => l
+            .replace(/(\d)?(\s*)([¼½¾⅓⅔⅛⅜⅝⅞⅕⅙])/g, (m, d, sp, f) => (d ? d + ' ' : sp) + UNICODE_FRACS[f])
+            // A lone "1" before an amount is often misread as "|", "l" or "I".
+            .replace(/^[|Il]\s+(?=(cups?|tablespoons?|teaspoons?|pounds?|ounces?|tbsp|tsp|lb|oz|garlic|bay|large|medium|small|can|package|\())/i, '1 ')
+            .replace(/[•●▪■◆*]\s*/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const lines = text.split(/\r?\n/).map(fixLine).filter(l => /[a-z0-9]/i.test(l));
+
+          const qtyRe = /^(\d+([\/.]\d+)?(\s+\d+\/\d+)?|\d*\s*\(\d|a |an |one |two |three |four |half )/i;
+          // Ingredients that are written without an amount.
+          const noQtyIng = l => l.length < 60 && (/^(salt|pepper|cooking spray|kosher salt|sea salt|freshly ground|olive oil|vegetable oil|butter|nonstick|pinch|dash|handful|a few|zest|juice of)/i.test(l) || /\b(to taste|for garnish|for serving|as needed|optional)\b/i.test(l));
+          const isIngredient = l => qtyRe.test(l) && l.length < 90 && !/^\d+\s*[.)]\s+[A-Z]/.test(l) || noQtyIng(l);
+          const stepStart = /^(step\s*)?(\d{1,2})\s*[.):]\s+(?=\S)/i;
+          const ingHead = /^(ingredients?|you(’|')?ll need|what you need)\s*:?$/i;
+          const stepHead = /^(directions?|instructions?|method|preparation|steps?|how to make( it)?|to make)\s*:?$/i;
+          const yieldRe = /\b(yield|yields|serves|makes|servings)\b\s*:?\s*(\d.*)$|\b(yield|yields)\s*:\s*(.+)$/i;
+          const timeRe = /\b(total time|prep(aration)? time|cook(ing)? time|ready in|time)\s*:?\s*(.+)$/i;
+          const nutritionRe = /^(calories|per serving|nutrition(al)? (info|information|facts)|amount per serving)\b|\bcalories\s*:?\s*\d/i;
+          const nutritionMore = /\d\s*(g|mg|%)\b|\b(fat|protein|carb|fiber|sodium|chol)/i;
+          let skipParenTail = false;
+
+          let title = '', servings = '', time = '';
+          const ingredients = [], steps = [], notes = [], nutrition = [];
+          let mode = 'intro', numbered = false;
+
+          for (const l of lines) {
+            const y = l.match(yieldRe);
+            if (y && !servings && l.length < 120) {
+              servings = (y[2] || y[4]).replace(/[.;]+$/, '').trim();
+              // Drop a "(serving size: …)" aside, which often wraps onto the next line.
+              if (servings.includes('(')) { skipParenTail = !servings.includes(')'); servings = servings.slice(0, servings.indexOf('(')).trim(); }
+              const before = l.slice(0, y.index).trim();
+              if (before && mode === 'steps' && steps.length) steps[steps.length - 1] += ' ' + before;
+              continue;
+            }
+            const t = l.match(timeRe);
+            if (t && !time && l.length < 60 && /\d/.test(t[4])) { time = t[4].trim(); continue; }
+            if (skipParenTail) { skipParenTail = false; if (/\)\W*$/.test(l) && !l.includes('(')) continue; }
+            if (nutritionRe.test(l) || (mode === 'nutrition' && nutritionMore.test(l))) { nutrition.push(l); mode = 'nutrition'; continue; }
+            if (ingHead.test(l)) { mode = 'ingredients'; continue; }
+            if (stepHead.test(l)) { mode = 'steps'; continue; }
+
+            if (!title && mode === 'intro' && !isIngredient(l) && /[a-z]{3}/i.test(l) && l.length < 70 && !/[.]$/.test(l)) {
+              title = l; continue;
+            }
+
+            const sm = l.match(stepStart);
+            if (sm) { steps.push(l.slice(sm[0].length)); mode = 'steps'; numbered = true; continue; }
+
+            if (mode === 'steps') {
+              const last = steps[steps.length - 1];
+              // Unnumbered directions: a new sentence on a new line starts a new step.
+              if (last && (numbered || !(/[.!]$/.test(last) && /^[A-Z]/.test(l)))) steps[steps.length - 1] += ' ' + l;
+              else steps.push(l);
+              continue;
+            }
+            if (isIngredient(l)) { ingredients.push(l); mode = 'ingredients'; continue; }
+            if (mode === 'ingredients') {
+              const prev = ingredients[ingredients.length - 1];
+              // Wrapped ingredient line ("squash (about 2 pounds)") — glue it to the one above.
+              const wraps = /^[a-z(]/.test(l) || /[,(\-]$/.test(prev || '') || /\b[A-Z][a-z]+$/.test(prev || '');
+              if (prev && wraps && l.length < 50 && !/\.$/.test(l)) { ingredients[ingredients.length - 1] += ' ' + l; continue; }
+              // A long sentence after the ingredients is probably the start of the directions.
+              if (l.length > 45 || /\.$/.test(l)) { steps.push(l); mode = 'steps'; continue; }
+              ingredients.push(l); continue;
+            }
+            notes.push(l); // intro text before the ingredients
+          }
+
+          // Join words hyphenated across line breaks ("sim- mer" → "simmer").
+          const unhyphen = s => s.replace(/(\w)- (\w)/g, '$1$2');
+          const tidyTitle = s => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s-])\w/g, c => c.toUpperCase()) : s).replace(/[▲▼►]+/g, '').trim();
+          const noteText = [notes.join(' '), nutrition.length ? 'Nutrition: ' + nutrition.join(' ') : '']
+            .map(unhyphen).filter(Boolean).join('\n\n');
+          return {
+            title: tidyTitle(title),
+            ingredients: ingredients.map(unhyphen),
+            steps: steps.map(s => unhyphen(s).trim()).filter(Boolean),
+            servings, time,
+            notes: noteText,
+          };
+        }
+
+        $('#scanInput').addEventListener('change', async e => {
+          const file = e.target.files[0]; if (!file) return;
+          const btn = $('#scanInput').closest('.scan-btn');
+          btn.classList.add('busy');
+          try {
+            setScanStatus('Getting the text reader ready… (the first time can take a minute)');
+            const Tesseract = await loadTesseract();
+            const canvas = await prepareForOcr(file);
+            setScanStatus('Reading the recipe… 0%');
+            const { data } = await Tesseract.recognize(canvas, 'eng', {
+              logger: m => {
+                if (m.status === 'recognizing text') setScanStatus(`Reading the recipe… ${Math.round(m.progress * 100)}%`);
+              },
+            });
+            const parsed = parseRecipeText(data.text || '');
+            if (!parsed.ingredients.length && !parsed.steps.length) {
+              setScanStatus("Couldn't make out a recipe in that photo. Try again in good light, holding the phone straight over the page and filling the screen with the recipe.", 'error');
+              return;
+            }
+            const f = $('#form').elements;
+            if (parsed.title) f.title.value = parsed.title;
+            f.ingredients.value = parsed.ingredients.join('\n');
+            f.steps.value = parsed.steps.join('\n');
+            if (parsed.servings) f.servings.value = parsed.servings;
+            if (parsed.time) f.time.value = parsed.time;
+            if (parsed.notes) f.notes.value = parsed.notes;
+            const cat = guessCategory({}, parsed.title + ' ' + parsed.ingredients.join(' '));
+            if (cat && f.category.value !== cat && tab === 'all') { f.category.value = cat; toggleJewishFields(); }
+            // Keep the picture with the recipe, like the printouts in the binder.
+            try { pendingPhoto = await resizeImage(file); showPhotoPreview(pendingPhoto); } catch {}
+            setScanStatus('✓ Recipe scanned! Scanning isn’t perfect — please check every line (especially amounts and fractions), fix anything that’s off, then press Save.', 'ok');
+          } catch (err) {
+            console.warn(err);
+            setScanStatus("Sorry, the photo couldn't be read. Check your internet connection (needed the first time) and try again.", 'error');
+          } finally {
+            btn.classList.remove('busy');
+            $('#scanInput').value = '';
+          }
         });
 
         $('#form').addEventListener('submit', e => {
