@@ -886,21 +886,21 @@
       (() => {
         const STORE_KEY = 'lhcb.recipes.v1';
         const CATEGORIES = [
-          { id: 'jewish',    label: 'Jewish',     icon: '✡' },
-          { id: 'thanksgiving', label: 'Thanksgiving', icon: '🦃' },
-          { id: 'chinese',   label: 'Chinese',    icon: '🥢' },
-          { id: 'breakfast', label: 'Breakfast',  icon: '🥞' },
-          { id: 'indian',    label: 'Indian',     icon: '🍛' },
-          { id: 'mains',     label: 'Mains',      icon: '🍲' },
-          { id: 'soups',     label: 'Soups & Stews', icon: '🥣' },
-          { id: 'sides',     label: 'Sides & Salads', icon: '🥗' },
-          { id: 'vegetarian', label: 'Vegetarian', icon: '🥦' },
           { id: 'breads',    label: 'Breads',     icon: '🍞' },
-          { id: 'sauces',    label: 'Sauces',     icon: '🥫' },
-          { id: 'drinks',    label: 'Drinks',     icon: '🍹' },
-          { id: 'kids',      label: 'Kids',       icon: '🧒' },
+          { id: 'breakfast', label: 'Breakfast',  icon: '🥞' },
+          { id: 'chinese',   label: 'Chinese',    icon: '🥢' },
           { id: 'desserts',  label: 'Desserts',   icon: '🍰' },
+          { id: 'drinks',    label: 'Drinks',     icon: '🍹' },
+          { id: 'indian',    label: 'Indian',     icon: '🍛' },
+          { id: 'jewish',    label: 'Jewish',     icon: '✡' },
+          { id: 'kids',      label: 'Kids',       icon: '🧒' },
+          { id: 'mains',     label: 'Mains',      icon: '🍲' },
+          { id: 'sauces',    label: 'Sauces',     icon: '🥫' },
+          { id: 'sides',     label: 'Sides & Salads', icon: '🥗' },
+          { id: 'soups',     label: 'Soups & Stews', icon: '🥣' },
+          { id: 'thanksgiving', label: 'Thanksgiving', icon: '🦃' },
           { id: 'tips',      label: 'Tips & Guides', icon: '💡' },
+          { id: 'vegetarian', label: 'Vegetarian', icon: '🥦' },
           { id: 'other',     label: 'Other',      icon: '📝' },
         ];
         const HOLIDAYS = ['Shabbat', 'Rosh Hashanah', 'Yom Kippur Break-Fast', 'Sukkot', 'Hanukkah',
@@ -7975,7 +7975,7 @@
             fmtNum(parseNum(a) * k) + (b ? sep.replace('-', '–') + fmtNum(parseNum(b) * k) : ''));
         }
         const scaleLabel = k => (k === 0.25 ? '¼' : k === 0.5 ? '½' : k === 1.5 ? '1½' : k) + '×';
-        const catOf = id => CATEGORIES.find(c => c.id === id) || CATEGORIES.at(-1);
+        const catOf = id => CATEGORIES.find(c => c.id === id) || CATEGORIES.find(c => c.id === 'other');
 
         // ---------- storage ----------
         const SEEDED_KEY = 'lhcb.seeded.v1';
