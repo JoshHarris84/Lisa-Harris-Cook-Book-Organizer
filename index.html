@@ -12753,10 +12753,13 @@
             (!q || [r.title, r.ingredients, r.steps, r.notes, r.source, r.holiday].join(' ').toLowerCase().includes(q))
           );
           const sort = $('#sort').value;
+          // Tips & guides always come first in every tab, then the chosen sort.
+          const isTip = r => r.category === 'tips' || String(r.id || '').startsWith('seed-tip-');
           list.sort((a, b) =>
-            sort === 'new' ? b.created - a.created :
+            (isTip(b) - isTip(a)) ||
+            (sort === 'new' ? b.created - a.created :
             sort === 'fav' ? (b.favorite - a.favorite) || a.title.localeCompare(b.title) :
-            a.title.localeCompare(b.title));
+            a.title.localeCompare(b.title)));
           return list;
         }
 
