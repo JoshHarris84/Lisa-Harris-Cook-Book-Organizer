@@ -623,6 +623,7 @@
       [data-cat="desserts"]     { --cat: #a8326e; --cat-soft: #f8e1ec; }
       [data-cat="tips"]         { --cat: #8a6d00; --cat-soft: #f7efcc; }
       [data-cat="poultry"]      { --cat: #a0522d; --cat-soft: #f6e6dc; }
+      [data-cat="fish"]         { --cat: #1f6f8b; --cat-soft: #dceef5; }
       [data-cat="other"]        { --cat: #6b6259; --cat-soft: #ece7e1; }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) [data-cat="jewish"]       { --cat: #8db4ec; --cat-soft: #23324a; }
@@ -640,6 +641,7 @@
         :root:not([data-theme="light"]) [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
         :root:not([data-theme="light"]) [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
         :root:not([data-theme="light"]) [data-cat="poultry"]      { --cat: #e8a27a; --cat-soft: #3d2519; }
+        :root:not([data-theme="light"]) [data-cat="fish"]         { --cat: #7cc4dd; --cat-soft: #17303a; }
         :root:not([data-theme="light"]) [data-cat="other"]        { --cat: #b8ada2; --cat-soft: #34302b; }
       }
       :root[data-theme="dark"] [data-cat="jewish"]       { --cat: #8db4ec; --cat-soft: #23324a; }
@@ -657,6 +659,7 @@
       :root[data-theme="dark"] [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
       :root[data-theme="dark"] [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
       :root[data-theme="dark"] [data-cat="poultry"]      { --cat: #e8a27a; --cat-soft: #3d2519; }
+      :root[data-theme="dark"] [data-cat="fish"]         { --cat: #7cc4dd; --cat-soft: #17303a; }
       :root[data-theme="dark"] [data-cat="other"]        { --cat: #b8ada2; --cat-soft: #34302b; }
 
       .tab[data-cat].active { color: var(--cat); border-bottom-color: var(--cat); }
@@ -894,6 +897,7 @@
           { id: 'chinese',   label: 'Chinese',    icon: '🥢' },
           { id: 'desserts',  label: 'Desserts',   icon: '🍰' },
           { id: 'drinks',    label: 'Drinks',     icon: '🍹' },
+          { id: 'fish',      label: 'Fish',       icon: '🐟' },
           { id: 'indian',    label: 'Indian',     icon: '🍛' },
           { id: 'jewish',    label: 'Jewish',     icon: '✡' },
           { id: 'kids',      label: 'Kids',       icon: '🧒' },
@@ -11375,6 +11379,330 @@
             notes: "This roast chicken will serve eight. But make sure to reserve 2 1/2 cups if you want to make the Enchiladas Verdes.\n\nPer serving: Calories 249 (24% from fat); Fat 6.5g (sat 1.8g, mono 2.3g, poly 1.5g); Protein 27.2g; Carb 19.4g; Fiber 2.1g; Chol 76mg; Iron 2.7mg; Sodium 155mg; Calc 37mg.",
             photo: "photos/doubleherbroastedchicken.jpg",
           },
+          {
+            id: "seed-tip-fish-guide-buying-storing", favorite: false,
+            title: "Fish Guide: Buying & Storing Fish (Amberjack, Arctic Char, Catfish, Cod)", category: "fish",
+            source: "Cooking Light (Cooking Class, pp. 166 & 174)", time: "", servings: "",
+            ingredients: "",
+            steps: [
+              "FRESH FILLETS OR STEAKS — This is the easiest and best way to buy fish. Don't be afraid to ask at the fish counter when the fish came in, and don't buy anything more than one day old—especially if you don't plan to cook it that night. Look for fish that is blemish-free and neither slick nor soggy. Fresh fish will be firm and spring back when touched. The fish should smell subtly of the water from which it came. If it has a \"fishy\" smell, it is not fresh. Avoid fish displayed directly on ice, since the contact can cause quality to deteriorate; ask if there is more in the back. Buying fish that has been frozen at sea is your next best alternative.",
+              "FROZEN FISH — When possible, purchase vacuum-packed frozen fish, and look for \"once frozen\" on the label. Avoid any fish that has symptoms of freezer burn, such as brown or dry edges. Defrost frozen fish in the refrigerator overnight.",
+              "WHOLE FRESH FISH — This is the most economical way to purchase fish. When you buy a whole fish, look for clear, glossy eyes; shiny, red gills; and a firm body, free of any dark blemishes. The tail should not be dried out or curled. Ask the fishmonger to fillet the fish and portion it for you. (Most Cooking Light recipes call for 6-ounce raw fillets or steaks, which yield 4 1/2-ounce portions.) Cook what you need and freeze the rest. Ask for the bones so you can make fish stock for soups and stews—the bones will freeze, and the stock will, too.",
+              "STORING FISH — Buy fish on your way out of the store, take it directly home, and cook (or freeze) it within 24 hours. Keep the fish as cold as possible until you are ready to cook it by storing it in the coldest part of your refrigerator.",
+              "AMBERJACK — Full flavor and firm flesh make amberjack, which stands up to more assertive flavors, ideal to grill, pan-fry, or broil. Amberjack is available in fillets or steaks year-round, especially in the South, since it comes primarily from the Gulf of Mexico. One 4 1/2-ounce serving has 135 calories and 2.3 grams of fat.",
+              "ARCTIC CHAR (farmed freshwater) — Most often sold in fillets, arctic char has a distinctive pink flesh, with a rich flavor similar to salmon and steelhead trout. You can substitute arctic char for salmon in almost any recipe, and vice versa. Like salmon, this fish lends itself to most any cooking method. A 4 1/2-ounce serving has 234 calories and 10.1 grams of fat.",
+              "CATFISH (farmed freshwater) — Farmed catfish is available fresh year-round and accounts for close to 99 percent of the catfish sold in the United States. Catfish's sweet flavor and firm texture make it ideal for grilling, roasting, pan-frying, and braising. It can also substitute for other firm-flesh fish, such as pompano. A 4 1/2-ounce serving has 194 calories and 10.2 grams of fat.",
+              "COD — The darling of New England (the Massachusetts State House features a 218-year-old life-sized wooden carving of a cod), cod is a flaky white fish with mild, sweet flavor—so mild, in fact, those who are wary of seafood tend to gravitate to it. Cod is often used to make fish cakes and fish sticks (along with pollock) and frequently appears in chowders and stews. Now rebounding from shortages in the Atlantic, cod is plentiful year-round. A 4 1/2-ounce serving has 134 calories and 1.1 grams of fat.",
+            ].join("\n"),
+            notes: "See also: Fish Guide: Halibut, Mahimahi, Pompano & Red Snapper.",
+            photo: "photos/fishguidebuyingstoring.jpg",
+          },
+          {
+            id: "seed-tip-fish-guide-varieties", favorite: false,
+            title: "Fish Guide: Halibut, Mahimahi, Pompano & Red Snapper", category: "fish",
+            source: "Cooking Light (Cooking Class, p. 170)", time: "", servings: "",
+            ingredients: "",
+            steps: [
+              "HALIBUT — Popular because of its mild flavor, this flaky white fish should be prepared with subtle flavors that won't overwhelm its delicacy. The Atlantic halibut fishery is virtually extinct, but Pacific halibut is plentiful and is available fresh from March to November. It's sold frozen the rest of the year. A 4 1/2-ounce serving has 179 calories and 3.8 grams of fat.",
+              "MAHIMAHI — Originally called dolphinfish, the Hawaiian name mahimahi was adopted to alleviate confusion that this fish is related to the aquatic mammal. Popular because of its versatility, mahimahi pairs well with fruits and spicy sauces. It grills, broils, pan-fries, and braises beautifully. A 4 1/2-ounce serving has 139 calories and 1.2 grams of fat.",
+              "POMPANO — Pompano has a delicate, sweet flavor. While there is no season for pompano, catch limits affect its availability; catfish makes a suitable substitute when pompano is scarce. Grill, broil, or pan-fry pompano. A 4 1/2-ounce serving has 269 calories and 15.5 grams of fat.",
+              "RED SNAPPER — The most prized member of the large snapper family is American red snapper, which has a pronounced sweet flavor, similar to shrimp. Many varieties of snapper are available year-round, and though they may not be quite as sweet as American red snapper, they are excellent substitutions. A 4 1/2-ounce serving has 163 calories and 2.2 grams of fat.",
+            ].join("\n"),
+            notes: "The page also pictures fillets of salmon, sole/flounder, swordfish, tilapia, trout, and tuna.\n\nSee also: Fish Guide: Buying & Storing Fish.",
+            photo: "photos/fishguidevarieties.jpg",
+          },
+          {
+            id: "seed-trio-of-herb-butters", favorite: false,
+            title: "A Trio of Herb Butters (Dill-Lemon, Caper, Sun-Dried Tomato)", category: "fish",
+            source: "Simply Seafood, Spring 1996", time: "15 min + at least 2 hr chilling", servings: "8 per butter",
+            ingredients: [
+              "DILL-LEMON BUTTER:",
+              "1/2 cup (1 stick) butter, room temperature",
+              "2 Tbsp minced fresh dill (or 4 tsp dried)",
+              "1-2 Tbsp minced parsley, preferably flat-leaf",
+              "2 tsp minced fresh chives or green onions",
+              "1 Tbsp freshly squeezed lemon juice",
+              "1/4 tsp black pepper",
+              "CAPER BUTTER:",
+              "1/2 cup (1 stick) butter, room temperature",
+              "2 Tbsp capers, well-drained, chopped",
+              "1 Tbsp freshly squeezed lemon juice",
+              "1 tsp grated lemon zest",
+              "1 tsp fresh thyme leaves or 1/4 tsp dried",
+              "1/4 tsp freshly ground black pepper",
+              "SUN-DRIED TOMATO BUTTER:",
+              "1/4 cup sun-dried tomatoes, not packed in oil",
+              "1/2 cup (1 stick) butter, room temperature",
+              "1 Tbsp minced parsley",
+              "1 tsp minced shallot or garlic",
+              "1 tsp freshly squeezed lemon juice",
+              "1/4 tsp freshly ground pepper",
+            ].join("\n"),
+            steps: [
+              "Dill-Lemon Butter: Combine the butter, dill, parsley, chives, lemon juice and pepper in a small bowl and blend well until thoroughly mixed. Taste the butter for seasoning.",
+              "Caper Butter: Combine the butter, capers, lemon juice, lemon zest, thyme and pepper in a small bowl and blend well until thoroughly mixed. Taste the butter for seasoning.",
+              "Sun-Dried Tomato Butter: Put the tomatoes in a small bowl and pour boiling water over just to cover; let soak for 5 minutes. Drain the tomatoes well, blot dry with paper towel and mince. Combine the butter, tomatoes, parsley, shallot, lemon juice and pepper and blend well until thoroughly mixed; taste for seasoning.",
+              "When mixed: Spoon the butter mixture down the center of a large piece of plastic wrap, waxed paper or foil and roll it up to shape into a 6-inch log. Twist the ends and refrigerate until firm, at least 2 hours or up to 2 days. (Freeze for longer storage, up to 1 month.)",
+              "Just before serving, unwrap the butter and cut into 1/3-inch thick slices on a serving plate and chill until needed.",
+            ].join("\n"),
+            notes: "Flavored butters are an easy way to add flavor to a simply cooked piece of fish, as with the Planked Salmon with Herb Butter. They are also delicious served on grilled fish. Ideally, the butter should be set on the fish while it's still warm so the butter can gently melt. Any one recipe is enough to serve 8; if you want to serve a variety of butters you will have extra, which can easily be frozen.\n\nIf you are using salted butter, additional salt may not be needed for seasoning.",
+            photo: "photos/herbbutterstrio.jpg",
+          },
+          {
+            id: "seed-planked-salmon-herb-butter", favorite: false,
+            title: "Planked Salmon with Herb Butter", category: "fish",
+            source: "Simply Seafood, Spring 1996", time: "About 45 min", servings: "8",
+            ingredients: [
+              "1 salmon fillet (about 2.5 lb) or 8 salmon fillet pieces (5-7 oz each)",
+              "2 Tbsp olive oil, more if needed",
+              "Salt and freshly ground black pepper",
+              "Choice of herb butters (see A Trio of Herb Butters)",
+              "Fresh herbs (dill, parsley and/or thyme), for garnish",
+              "Lemon wedges, for garnish",
+            ].join("\n"),
+            steps: [
+              "Brush the surface of the plank with about 1 tablespoon of olive oil. Put the plank in a cold oven and preheat at 350°F for 15 minutes to warm the plank.",
+              "Meanwhile, remove any pin bones from the salmon. Brush each side of the fish with about 1/2 tablespoon of the olive oil and season lightly with salt and pepper.",
+              "Take the plank from the oven with hot pads and arrange the salmon, skin side down, on the hot plank. Return the plank to the oven and cook until the fish is just opaque through the thickest part (an instant-read thermometer should register 140°F), about 25 minutes. (The long baking time is necessary because the plank absorbs more heat than a baking dish.)",
+              "Garnish the plank with herbs and lemon wedges and surround the salmon with boiled new potatoes (extra potatoes can be served alongside from a bowl). Serve the salmon from the plank at the table with caramelized onions and a choice of herb butters alongside.",
+            ].join("\n"),
+            notes: "Seafood alternatives: halibut, swordfish, striped bass.\n\nActually, any relatively firm fish fillet or steak can be baked on a plank; it should be at least 1/2 inch thick for the best results. Avoid very soft or thin fillets, such as sole. Leave the skin on a salmon fillet for baking, then remove it before serving.\n\nFor this menu, we suggest serving the fish with caramelized onions and boiled new potatoes.",
+            photo: "photos/plankedsalmonherbbutter.jpg",
+          },
+          {
+            id: "seed-basil-pesto-halibut", favorite: false,
+            title: "Basil Pesto Halibut", category: "fish",
+            source: "Printout", time: "About 35 min", servings: "4-6",
+            ingredients: [
+              "2 cups fresh basil leaves, stems removed",
+              "1 cup fresh parsley, stems removed",
+              "2 garlic cloves, minced",
+              "1/4 cup pine nuts, toasted",
+              "1/4 cup grated Asiago or Parmesan cheese",
+              "1 1/2 cups olive oil",
+              "Juice of one fresh lemon",
+              "Salt and freshly ground black pepper to taste",
+              "4-6 Wild Alaskan halibut fillets",
+            ].join("\n"),
+            steps: [
+              "Place the basil, parsley, garlic, lemon juice, pine nuts, and grated cheese in the bowl of a food processor or blender. Process until the mixture is finely ground, scraping down the sides of the bowl as necessary.",
+              "With the setting on low to medium speed, gradually add the olive oil, again scraping down the sides of the bowl as necessary.",
+              "Continue blending until the sauce is thickened. Season the sauce to taste with salt and pepper. Makes about 1 cup (enough for 4 to 6 fillets).",
+              "Preheat oven to 275°F. Sprinkle Wild Alaskan halibut fillets lightly with salt and freshly ground black pepper. Top each fillet liberally with basil pesto topping (about 3 tablespoons per fillet).",
+              "Place fillets on a lightly greased baking sheet and bake for about 20 minutes, or until the fish is just cooked through.",
+            ].join("\n"),
+            notes: "",
+            photo: "photos/basilpestohalibut.jpg",
+          },
+          {
+            id: "seed-potato-crusted-halibut", favorite: false,
+            title: "Potato-Crusted Halibut", category: "fish",
+            source: "Anne Burrell, FoodNetwork.com (printed May 3, 2010)", time: "40 min prep + 1 hr inactive + 6 min cook", servings: "4",
+            ingredients: [
+              "1 1/2 cups extra-virgin olive oil",
+              "6 garlic cloves, smashed",
+              "1 thyme bundle",
+              "2 bay leaves",
+              "1 lemon, zest removed with a vegetable peeler in wide strips",
+              "Pinch crushed red pepper flakes",
+              "1 Tbsp fennel seeds",
+              "3 Yukon gold potatoes, scrubbed",
+              "4 (6-oz) Pacific halibut fillets",
+              "Kosher salt",
+            ].join("\n"),
+            steps: [
+              "In a small saucepan over medium heat, combine the olive oil, garlic, thyme, bay leaves, lemon zest, crushed red pepper flakes and fennel seeds. Bring to a boil, then turn the heat off and let it sit for at least 1 hour. (Big tip: This can be done ahead and used for LOTS of different things.)",
+              "Cook's note: Work quickly and slice the potatoes for 1 halibut fillet at a time. Do NOT soak the potatoes in water; this helps them keep their starch so they stick to each other and to the fish, but could cause them to turn brown.",
+              "Using a mandoline, slice 1 potato extremely thin (paper thin), in elongated rounds. Lay a piece of parchment paper on a clean, dry work surface. Arrange 3 potato slices in an overlapping vertical line, pressing them together as you put them on the parchment. Repeat until you have a 4 by 6-inch overlapping potato rectangle that replicates fish scales.",
+              "Brush the potato \"scales\" with the infused oil and sprinkle with salt. Season the halibut with salt. Lay the fillet closer to one end of the potato rectangle than the other, then roll the fish up in the potato slices, using the parchment to help. Press to compact and really adhere the potatoes to the fish.",
+              "Brush the outside of the potatoes with the infused oil to seal them and keep them from turning brown; this also helps make a nice tight \"fish package.\" Reserve the fish in the refrigerator while preparing the remaining fillets. Refrigerate the fillets for at least 1 hour before cooking.",
+              "To cook: Add the infused olive oil to a large nonstick sauté pan until the bottom is generously covered and bring the pan to medium-high heat. Season the fish with salt and add to the pan. Cook the fish on both sides for 3 to 4 minutes, frequently spooning the excess oil over the fish to \"baste\" it. The potatoes should be crispy golden brown and the fish succulent inside its crispy \"scales.\" Transfer to serving plates and serve.",
+            ].join("\n"),
+            notes: "Level: Intermediate.\n\n\"This will make a fish lover out of anyone!\"",
+            photo: "photos/potatocrustedhalibut.jpg",
+          },
+          {
+            id: "seed-broiled-salmon-thai-sweet-chili-glaze", favorite: false,
+            title: "Broiled Salmon with Thai Sweet Chili Glaze", category: "fish",
+            source: "Jennifer Segal, Once Upon a Chef (inspired by Bon Appétit)", time: "30 min + 1 hr marinating", servings: "4",
+            ingredients: [
+              "1 1/2 lbs salmon (or four 6-oz pieces), skin on or off",
+              "6 Tbsp Thai sweet chili sauce (best quality, such as Mae Ploy or Thai Kitchen)",
+              "3 Tbsp soy sauce",
+              "1 Tbsp peeled and finely grated fresh ginger",
+              "2 scallions, green parts only, finely sliced",
+            ].join("\n"),
+            steps: [
+              "Set the oven rack 5-6 inches from the top and preheat the broiler.",
+              "Make the marinade by combining the sweet chili sauce, soy sauce and ginger in a shallow baking dish. Spoon 1/4 cup of the marinade into a small dish and set aside (this will be the sauce for the cooked fish). Add the salmon fillets, skin side up, to the remaining marinade and marinate for 1 hour in the refrigerator.",
+              "Line a rimmed baking sheet with aluminum foil and spray with nonstick cooking spray. Transfer the salmon fillets to the prepared baking sheet, skin side down, and drizzle a bit of the marinade over top. Go easy — you don't want it to pool too much on the baking sheet because it will burn in the oven.",
+              "Broil the salmon for 6-10 minutes, or until browned in spots and almost opaque in the center. Transfer the salmon to a serving platter and pour the reserved sauce over top. Garnish with scallions and serve.",
+            ].join("\n"),
+            notes: "onceuponachef.com/2011/10/broiled-salmon-with-thai-sweet-chili-glaze.html",
+            photo: "photos/broiledsalmonthaisweetchili.jpg",
+          },
+          {
+            id: "seed-miso-glazed-salmon", favorite: false,
+            title: "Miso-Glazed Salmon", category: "fish",
+            source: "Katherine Cobbs, Cooking Light (Dinner Tonight, Menu 1, p. 152)", time: "17 min", servings: "4",
+            ingredients: [
+              "1/4 cup packed brown sugar",
+              "2 Tbsp low-sodium soy sauce",
+              "2 Tbsp hot water",
+              "2 Tbsp miso (soybean paste)",
+              "4 (6-oz) salmon fillets (about 1 inch thick)",
+              "Cooking spray",
+              "1 Tbsp chopped fresh chives",
+            ].join("\n"),
+            steps: [
+              "Preheat broiler.",
+              "Combine first 4 ingredients, stirring with a whisk. Arrange fish in a shallow baking dish coated with cooking spray. Spoon miso mixture evenly over fish.",
+              "Broil 10 minutes or until fish flakes easily when tested with a fork, basting twice with miso mixture. Sprinkle with chives.",
+            ].join("\n"),
+            notes: "A sweet-salty miso, brown sugar, and soy sauce glaze caramelizes in about 10 minutes as it cooks atop this rich, meaty salmon.\n\nMENU: Miso-Glazed Salmon, Wasabi Mashed Potatoes, Steamed Bok Choy.\n\nWasabi mashed potatoes: Place 2 pounds cubed red potato in a large saucepan; cover with water. Bring to a boil; cook 15 minutes or until tender. Drain. Place potato, 1/4 cup fat-free, less-sodium chicken broth, 1/4 cup reduced-fat sour cream, 2 Tbsp butter, 1 tsp wasabi paste, 1/2 tsp salt, and 1/4 tsp black pepper in a bowl. Mash to desired consistency.\n\nGame plan: (1) While water comes to a boil for potato and oven heats for fish, prepare miso mixture and combine flavorings for mashed potatoes in a large bowl. (2) While potato and fish cook, steam bok choy and chop chives.\n\nQuick tip: Place a steamer basket over the boiling potatoes to steam the bok choy during the last few minutes of the potatoes' cooking time.\n\nPer serving: Calories 297 (33% from fat); Fat 10.9g (sat 2.5g, mono 4.7g, poly 2.8g); Protein 32.4g; Carb 15.7g; Fiber 0.3g; Chol 80mg; Iron 1mg; Sodium 742mg; Calc 29mg.",
+            photo: "photos/misoglazedsalmon.jpg",
+          },
+          {
+            id: "seed-maple-glazed-salmon", favorite: false,
+            title: "Maple-Glazed Salmon", category: "fish",
+            source: "Cooking Light (cover recipe clipping)", time: "About 20 min", servings: "4 (1 fillet each)",
+            ingredients: [
+              "2 tsp paprika",
+              "1 tsp chili powder",
+              "1 tsp ground ancho chile powder",
+              "1/2 tsp ground cumin",
+              "1/2 tsp brown sugar",
+              "1 tsp sea or kosher salt",
+              "4 (6-oz) salmon fillets",
+              "Cooking spray",
+              "1 tsp maple syrup",
+            ].join("\n"),
+            steps: [
+              "Prepare grill, heating to medium.",
+              "Combine first 5 ingredients. Sprinkle fish with salt; rub with paprika mixture.",
+              "Place fish on grill rack coated with cooking spray; grill 7 minutes. Drizzle fish with syrup; grill 1 minute or until fish flakes easily when tested with a fork.",
+            ].join("\n"),
+            notes: "Find ancho chile powder in the spice section of most supermarkets (substitute 2 teaspoons regular chili powder if you can't find it). Use a spatula to separate the fish from its skin after grilling. Round out the spicy-sweet salmon with a simple spring salad.\n\nPer serving: Calories 286 (42% from fat); Fat 13.5g (sat 3.2g, mono 5.7g, poly 3.4g); Protein 36.5g; Carb 2.9g; Fiber 0.6g; Chol 87mg; Iron 1.1mg; Sodium 670mg; Calc 30mg.",
+            photo: "photos/mapleglazedsalmon.jpg",
+          },
+          {
+            id: "seed-cumin-dusted-salmon-fillets", favorite: false,
+            title: "Cumin-Dusted Salmon Fillets", category: "fish",
+            source: "Cooking Light (clipping)", time: "Under 20 min", servings: "4",
+            ingredients: [
+              "1 tsp ground cumin",
+              "1 tsp paprika",
+              "1/2 tsp salt",
+              "1/2 tsp freshly ground black pepper",
+              "4 (6-oz) salmon fillets (about 1 inch thick), skinned",
+              "Cooking spray",
+            ].join("\n"),
+            steps: [
+              "Combine first 4 ingredients in a small bowl. Sprinkle both sides of fish with spice mixture.",
+              "Heat a large nonstick skillet coated with cooking spray over medium heat, and add fish. Cook 6 minutes on each side or until fish flakes easily when tested with a fork.",
+            ].join("\n"),
+            notes: "Salmon is the fish highest in omega-3 fatty acids, which can help lower unhealthful cholesterol. A simple spice rub is all you need to adorn these fillets, creating an entrée that's ready in less than 20 minutes.\n\nPer serving: Calories 184 (40% from fat); Fat 8.2g (sat 1.3g, mono 2.7g, poly 3.2g); Protein 25.4g; Carb 0.4g; Fiber 0.3g; Chol 70mg; Iron 1.3mg; Sodium 350mg; Calc 21mg.",
+            photo: "photos/cumindustedsalmon.jpg",
+          },
+          {
+            id: "seed-salmon-with-citrus-sauce", favorite: false,
+            title: "Salmon with Citrus Sauce (and Soba Noodles)", category: "fish",
+            source: "Magazine clipping", time: "About 35 min", servings: "4",
+            ingredients: [
+              "1 1/4 lbs fresh or frozen skinless salmon fillet, about 1 inch thick",
+              "1/4 cup olive oil",
+              "1/4 cup balsamic vinegar",
+              "1 Tbsp cracked black pepper",
+              "1/2 lb soba noodles or whole wheat noodles",
+              "1/3 cup orange juice",
+              "2 oranges, peeled, sectioned, and chopped",
+              "1 clove garlic, minced",
+              "1/4 cup chopped red onion and/or sliced green onion",
+              "2 tsp anise seed, crushed",
+              "Green onion slivers and/or rosemary sprigs (optional)",
+            ].join("\n"),
+            steps: [
+              "Thaw fish, if frozen. Combine 1 Tbsp of the olive oil, 1 Tbsp of the balsamic vinegar, and the cracked pepper in a 2-quart baking dish. Place fish in the mixture; turn to coat both sides. Marinate at room temperature for 10 minutes.",
+              "Place fish on the unheated rack of a broiler pan; broil 4 inches from the heat for 4 to 6 minutes per 1/2-inch thickness of fish, or just till fish flakes easily when tested with a fork. Turn fish halfway through broiling time.",
+              "Meanwhile, cook soba noodles in boiling water in a large saucepan for about 4 minutes, or whole wheat noodles for 8 to 10 minutes, or till just slightly chewy. Drain; place in a large bowl.",
+              "Add remaining olive oil and vinegar, orange juice, chopped oranges, garlic, onion, and crushed anise seed; toss to coat. Divide noodle mixture among four dinner plates. Top each serving with a piece of salmon. Garnish each serving with green onion and rosemary, if desired.",
+            ].join("\n"),
+            notes: "Japanese soba noodles are made with wheat and buckwheat flour. Look for them in Asian food stores.\n\nPer serving: 372 cal., 6 g total fat (1 g sat. fat), 25 mg cholesterol, 538 mg sodium, 54 g carbo., 2 g dietary fiber, 29 g pro. Daily Value: 51% vit. C, 25% iron. Food exchanges: 1/2 fruit, 3 bread, 3 meat.",
+            photo: "photos/salmoncitrussauce.jpg",
+          },
+          {
+            id: "seed-creole-cod", favorite: false,
+            title: "Creole Cod", category: "fish",
+            source: "Cooking Light (Dinner Tonight, Menu 2, p. 154)", time: "22 min", servings: "4",
+            ingredients: [
+              "2 tsp olive oil",
+              "2 tsp Dijon mustard",
+              "1/2 tsp salt",
+              "1/2 tsp Creole seasoning blend (such as Spice Island)",
+              "4 (6-oz) cod fillets (about 1 inch thick)",
+              "Cooking spray",
+              "1 Tbsp fresh lemon juice",
+              "Chopped fresh parsley (optional)",
+            ].join("\n"),
+            steps: [
+              "Preheat oven to 400°F.",
+              "Combine first 4 ingredients; brush evenly over fish.",
+              "Place fish on a foil-lined baking sheet coated with cooking spray. Bake at 400°F for 17 minutes or until fish flakes easily when tested with a fork. Drizzle juice evenly over fish; garnish with parsley, if desired.",
+            ].join("\n"),
+            notes: "The mildness of cod takes well to bold flavorings such as Dijon mustard and Creole seasoning. Lemon juice, added after cooking, brightens the flavor.\n\nMENU: Creole Cod, Warm Cabbage Slaw, Steamed Fingerling Potatoes.\n\nWarm cabbage slaw: Heat 2 tsp olive oil in a large nonstick skillet over medium-high heat. Add 1 (16-oz) package coleslaw and 1/2 tsp salt; sauté 3 minutes or until coleslaw wilts. Remove from heat. Stir in 2 Tbsp chopped green onions, 1 Tbsp sugar, 3 Tbsp cider vinegar, and 1 Tbsp capers.\n\nGame plan: (1) While water comes to a boil for potatoes and oven heats for fish, prepare Creole mixture for fish and juice lemon. (2) While fish bakes, steam potatoes and prepare slaw.\n\nQuick tip: If you can't find Creole seasoning, make your own: Combine 1 Tbsp paprika with 1 tsp each of salt, onion powder, garlic powder, dried oregano, ground red pepper, and black pepper. Store in an airtight container.\n\nPer serving: Calories 148 (21% from fat); Fat 3.5g (sat 0.4g, mono 1.9g, poly 0.6g); Protein 27.2g; Carb 0.8g; Fiber 0.1g; Chol 55mg; Iron 0.5mg; Sodium 523mg; Calc 16mg.",
+            photo: "photos/creolecod.jpg",
+          },
+          {
+            id: "seed-pan-roasted-grouper-provencale-vegetables", favorite: false,
+            title: "Pan-Roasted Grouper with Provençale Vegetables", category: "fish",
+            source: "Cooking Light (Dinner Tonight, Menu 3, p. 156)", time: "32 min", servings: "4 (1 fillet + 3/4 cup fennel mixture each)",
+            ingredients: [
+              "2 cups thinly sliced fennel bulb (about 1 medium bulb)",
+              "2 Tbsp fresh orange juice",
+              "16 picholine olives, pitted and chopped",
+              "1 (28-oz) can whole tomatoes, drained and coarsely chopped",
+              "1/2 tsp salt, divided",
+              "1/2 tsp black pepper, divided",
+              "Cooking spray",
+              "2 tsp olive oil",
+              "1 garlic clove, minced",
+              "4 (6-oz) grouper fillets (about 1 inch thick)",
+            ].join("\n"),
+            steps: [
+              "Preheat oven to 450°F.",
+              "Combine first 4 ingredients. Add 1/4 tsp salt and 1/4 tsp pepper; toss well. Spoon mixture into bottom of a broiler pan coated with cooking spray. Bake at 450°F for 10 minutes; stir once.",
+              "Combine 1/4 tsp salt, 1/4 tsp pepper, oil, and garlic; brush evenly over fish. Remove pan from oven. Place fish on rack of pan coated with cooking spray; place rack over fennel mixture.",
+              "Bake at 450°F for 10 minutes or until fish flakes easily when tested with a fork.",
+            ].join("\n"),
+            notes: "Use a broiler pan for both components of this recipe. The fennel-tomato mixture cooks in the bottom of the pan, helping to steam the fish on the rack above.\n\nMENU: Pan-Roasted Grouper with Provençale Vegetables, Spinach-Mushroom Salad, French Bread.\n\nSpinach-mushroom salad: Combine 6 cups torn spinach, 1 cup sliced mushrooms, and 1/2 cup thinly sliced red onion. Combine 1/3 cup fat-free ranch dressing, 1/4 cup (1 oz) grated fresh Parmesan cheese, and 1/2 tsp freshly ground black pepper; spoon over salad. Toss gently to combine.\n\nGame plan: (1) While oven heats, prepare vegetable mixture for fish and wash spinach for salad. (2) While vegetable mixture bakes, prepare fish. (3) While fish and vegetables bake, prepare salad.\n\nQuick tip: For easier pitting of the olives, mash each olive with the flat side of a knife—the pit will easily dislodge.\n\nPer serving: Calories 247 (25% from fat); Fat 6.9g (sat 0.7g, mono 3.4g, poly 2.1g); Protein 33.6g; Carb 11.5g; Fiber 2.8g; Chol 60mg; Iron 2.6mg; Sodium 898mg; Calc 91mg.",
+            photo: "photos/panroastedgrouperprovencale.jpg",
+          },
+          {
+            id: "seed-tuna-soft-tacos-horseradish-sauce", favorite: false,
+            title: "Tuna Soft Tacos with Horseradish Sauce", category: "fish",
+            source: "Cooking Light (clipping)", time: "About 20 min", servings: "2 (2 tacos each)",
+            ingredients: [
+              "3/4 lb fresh tuna (about 1 inch thick)",
+              "3/4 tsp salt, divided",
+              "1/2 tsp ground cumin",
+              "Cooking spray",
+              "1/2 cup low-fat sour cream",
+              "1/4 cup finely chopped red onion",
+              "1 Tbsp fat-free milk",
+              "2 tsp fresh lemon juice",
+              "2 tsp prepared horseradish",
+              "4 (8-inch) flour tortillas",
+              "2 cups trimmed watercress (about 1 bunch) or spinach",
+              "1/2 cup canned mandarin oranges in light syrup, drained",
+            ].join("\n"),
+            steps: [
+              "Sprinkle fish with 1/2 tsp salt and cumin. Heat a nonstick grill pan or skillet coated with cooking spray over medium-high heat. Add fish; cook for 3 minutes on each side until fish is medium-rare or until desired degree of doneness. Slice fish into 1/4-inch strips.",
+              "While fish is cooking, combine 1/4 tsp salt, sour cream, onion, milk, juice, and horseradish in a small bowl.",
+              "Place 1/2 cup watercress over each of 4 tortillas. Divide the fish evenly among tortillas; top each serving with 2 Tbsp oranges and 2 Tbsp sauce; fold in half.",
+            ].join("\n"),
+            notes: "Per serving: Calories 621 (22% from fat); Fat 15.5g (sat 6.5g, mono 3.1g, poly 1.5g); Protein 53.6g; Carb 65.9g; Fiber 2.1g; Chol 108mg; Iron 3.9mg; Sodium 1,520mg; Calc 400mg.",
+            photo: "photos/tunasofttacoshorseradish.jpg",
+          },
         ];
 
         const $ = s => document.querySelector(s);
@@ -11432,6 +11760,8 @@
           // Mexican recipes moved to the new Mexican tab (only if still in their original tab).
           const TO_MEXICAN = {"seed-spanish-rice": "sides", "seed-chicken-enchiladas": "mains", "seed-red-enchilada-sauce": "sauces", "seed-elote": "sides", "seed-everyday-mexican-salad": "sides", "seed-cod-fish-tacos": "mains", "seed-spicy-shrimp-tacos": "mains", "seed-zippy-black-bean-burritos": "vegetarian", "seed-creamy-spinach-mushroom-skillet-enchiladas": "vegetarian", "seed-chicken-ole-foil-supper": "mains", "seed-carne-asada": "mains", "seed-chicken-rolls-ole": "mains", "seed-green-chicken-chili": "soups", "seed-white-chicken-chili": "soups", "seed-on-the-go-chili": "soups", "seed-quick-vegetarian-chili-avocado-salsa": "vegetarian", "seed-sw-bean-stew-dumplings": "soups", "seed-southwestern-rice-bean-salad": "sides", "seed-rice-black-bean-salad": "sides", "seed-grilled-corn-vidalia-salsa": "vegetarian"};
           list.forEach(r => { if (TO_MEXICAN[r.id] && r.category === TO_MEXICAN[r.id]) r.category = 'mexican'; });
+          // The short-lived Seafood tab was renamed Fish.
+          list.forEach(r => { if (r.category === 'seafood') r.category = 'fish'; });
           // Give built-in recipes their printout photos once (if they don't already have one).
           let photoed = false;
           try { photoed = localStorage.getItem('lhcb.seedphotos.v5') === '1'; } catch {}
