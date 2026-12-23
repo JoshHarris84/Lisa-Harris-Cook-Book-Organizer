@@ -622,6 +622,7 @@
       [data-cat="kids"]         { --cat: #0a7ea8; --cat-soft: #dcf1f9; }
       [data-cat="desserts"]     { --cat: #a8326e; --cat-soft: #f8e1ec; }
       [data-cat="cakes"]        { --cat: #c2410c; --cat-soft: #fde8dc; }
+      [data-cat="cookies"]      { --cat: #8b5a2b; --cat-soft: #f3e7da; }
       [data-cat="tips"]         { --cat: #8a6d00; --cat-soft: #f7efcc; }
       [data-cat="poultry"]      { --cat: #a0522d; --cat-soft: #f6e6dc; }
       [data-cat="meat"]         { --cat: #9b2c2c; --cat-soft: #f6dede; }
@@ -642,6 +643,7 @@
         :root:not([data-theme="light"]) [data-cat="kids"]         { --cat: #72cdf0; --cat-soft: #16313d; }
         :root:not([data-theme="light"]) [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
         :root:not([data-theme="light"]) [data-cat="cakes"]        { --cat: #f5a878; --cat-soft: #3f2316; }
+        :root:not([data-theme="light"]) [data-cat="cookies"]      { --cat: #d9a877; --cat-soft: #36281b; }
         :root:not([data-theme="light"]) [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
         :root:not([data-theme="light"]) [data-cat="poultry"]      { --cat: #e8a27a; --cat-soft: #3d2519; }
         :root:not([data-theme="light"]) [data-cat="meat"]         { --cat: #e88d8d; --cat-soft: #3d1c1c; }
@@ -662,6 +664,7 @@
       :root[data-theme="dark"] [data-cat="kids"]         { --cat: #72cdf0; --cat-soft: #16313d; }
       :root[data-theme="dark"] [data-cat="desserts"]     { --cat: #f095c0; --cat-soft: #3f1f30; }
       :root[data-theme="dark"] [data-cat="cakes"]        { --cat: #f5a878; --cat-soft: #3f2316; }
+      :root[data-theme="dark"] [data-cat="cookies"]      { --cat: #d9a877; --cat-soft: #36281b; }
       :root[data-theme="dark"] [data-cat="tips"]         { --cat: #e8cc5c; --cat-soft: #3a3214; }
       :root[data-theme="dark"] [data-cat="poultry"]      { --cat: #e8a27a; --cat-soft: #3d2519; }
       :root[data-theme="dark"] [data-cat="meat"]         { --cat: #e88d8d; --cat-soft: #3d1c1c; }
@@ -902,6 +905,7 @@
           { id: 'breakfast', label: 'Breakfast',  icon: '🥞' },
           { id: 'cakes',     label: 'Cakes',      icon: '🎂' },
           { id: 'chinese',   label: 'Chinese',    icon: '🥢' },
+          { id: 'cookies',   label: 'Cookies & Bars', icon: '🍪' },
           { id: 'desserts',  label: 'Desserts',   icon: '🍰' },
           { id: 'drinks',    label: 'Drinks',     icon: '🍹' },
           { id: 'fish',      label: 'Fish',       icon: '🐟' },
@@ -3429,7 +3433,7 @@
           },
           {
             id: 'seed-ginger-molasses-cookies', favorite: false,
-            title: 'Chewy Ginger Molasses Cookies', category: 'desserts',
+            title: 'Chewy Ginger Molasses Cookies', category: 'cookies',
             source: 'Gimme Some Oven (gimmesomeoven.com)', time: '25 min (15 prep + 10 cook) + 2 hr chill', servings: 'About 42–46 cookies',
             ingredients: [
               '1 1/2 cups (340 g) unsalted butter, softened to room temperature',
@@ -15042,6 +15046,192 @@
             notes: "With a scattering of edible flowers, this creamy cheesecake becomes a spectacular finale to any meal. Each slice has just 5 grams of fat, a full two-thirds less than regular cheesecake.\n\nTIPS FOR PERFECT CHEESECAKES\n• To soften cream cheese, unwrap and cut each block into about 10 cubes. Let stand at room temperature for 1 hour. Or, put each block into a microwave-safe bowl and microwave, uncovered, on 100% power (high) for 45 to 60 seconds or just till softened.\n• To ensure a smooth, creamy cheesecake, start with the ingredients at room temperature. Beat cream cheese and sugar thoroughly. Once the batter thins, it's nearly impossible to get the lumps out.\n• Beat the filling on low speed after adding the egg product and any remaining ingredients. Vigorous beating incorporates too much air, which causes the cheesecake to puff, then fall and crack.\n• A springform pan may leak, so place it on a shallow baking pan, such as a pizza pan with edges, to prevent a spill in the oven.\n• Test the cheesecake for doneness at the minimum baking time. Gently shake the pan; a small portion of the center will jiggle slightly even if it is done. Do not insert a knife into the center—it may cause a crack to form.\n• Set a timer for the exact cooling time given in the recipe. When it rings, follow the directions for loosening the crust from the sides of the pan. If you don't, the cheesecake may begin to pull away from the sides and crack.\n• Cheesecake can be refrigerated, covered, for up to three days or frozen. To freeze, place in a freezer container and freeze up to 1 month. If you freeze individual pieces, use them within 2 weeks. To serve, thaw a whole cheesecake in the refrigerator for 24 hours; thaw individual pieces at room temperature for 2 hours.\n\nPer serving: 237 cal., 5 g total fat (1 g sat. fat), 9 mg cholesterol, 180 mg sodium, 36 g carbo., 1 g dietary fiber, 11 g pro. Daily Value: 28% vit. A, 18% calcium. Food exchanges: 1 milk, 2 bread, 1 fat.",
             photo: "photos/lowfatcheesecakeapricotglaze.jpg",
           },
+          {
+            id: "seed-mrs-fields-chocolate-chip-cookies", favorite: false,
+            title: "Mrs. Field's Chocolate Chip Cookies", category: "cookies",
+            source: "Typed recipe card", time: "About 40 min", servings: "",
+            ingredients: [
+              "2 1/2 cups flour",
+              "1/2 tsp baking soda",
+              "1/4 tsp salt",
+              "1 cup brown sugar",
+              "1/2 cup sugar",
+              "1 cup butter (not softened)",
+              "2 eggs",
+              "2 tsp vanilla",
+              "1 cup chocolate chips",
+            ].join("\n"),
+            steps: [
+              "Mix flour, baking soda, and salt in a bowl.",
+              "Mix brown sugar and sugar in a large bowl until uniform color.",
+              "Add butter to the sugars in 1-inch chunks. Mix with a mixer until creamy.",
+              "Add eggs and vanilla to the butter and sugar; mix till blended.",
+              "Add dry ingredients. Mix until dough has formed with a light dusting of unblended flour. Add chocolate chips.",
+              "Bake at 290°F for 22–24 minutes.",
+            ].join("\n"),
+            notes: "The card says 290°F — a low, slow bake. (Most versions of this recipe bake at 300°F.)",
+            photo: "photos/mrsfieldschocolatechipcookies.jpg",
+          },
+          {
+            id: "seed-alaska-molasses-cookies", favorite: false,
+            title: "Alaska Molasses Cookies", category: "cookies",
+            source: "Cooking Light (magazine clipping)", time: "About 1 hr 15 min (includes 30 min freezing)", servings: "32 cookies",
+            ingredients: [
+              "1/2 cup applesauce",
+              "1 1/4 cups sugar, divided",
+              "6 Tbsp butter, softened",
+              "1/4 cup dark molasses",
+              "1 large egg",
+              "1 cup all-purpose flour",
+              "1 cup whole wheat pastry flour",
+              "2 tsp baking soda",
+              "1 tsp ground cinnamon",
+              "1/2 tsp salt",
+              "1/2 tsp ground ginger",
+              "1/2 tsp ground cloves",
+              "Cooking spray",
+            ].join("\n"),
+            steps: [
+              "Spoon applesauce onto several layers of heavy-duty paper towels; spread to 1/2-inch thickness. Cover with additional paper towels; let stand 5 minutes. Scrape into a bowl using a rubber spatula.",
+              "Combine applesauce, 1 cup sugar, and butter; beat with a mixer at medium speed until well blended (about 3 minutes). Add molasses and egg; beat well.",
+              "Lightly spoon flours into dry measuring cups; level with a knife. Combine flours and next 5 ingredients (flours through cloves), stirring well with a whisk. Gradually add flour mixture to sugar mixture, beating until blended. Cover and freeze dough 30 minutes or until firm.",
+              "Preheat oven to 375°F.",
+              "With moist hands, shape dough into 32 (1-inch) balls. Roll balls in 1/4 cup sugar. Place 3 inches apart on baking sheets coated with cooking spray. Bake at 375°F for 8 to 10 minutes. Cool on pans 5 minutes. Remove from pans; cool completely on wire racks.",
+            ].join("\n"),
+            notes: "If you can't find whole wheat pastry flour, increase the all-purpose flour to 1 3/4 cups and use 1/4 cup whole wheat flour.\n\nPer cookie: Calories 88 (25% from fat); Fat 2.4g (sat 1.4g, mono 0.7g, poly 0.1g); Protein 1.2g; Carb 16g; Fiber 0.7g; Chol 12mg; Iron 0.7mg; Sodium 141mg; Calc 16mg.",
+            photo: "photos/alaskamolassescookies.jpg",
+          },
+          {
+            id: "seed-cocoa-fudge-cookies", favorite: false,
+            title: "Cocoa Fudge Cookies", category: "cookies",
+            source: "Cooking Light (magazine clipping)", time: "About 30 min", servings: "24 cookies",
+            ingredients: [
+              "1 cup all-purpose flour",
+              "1/4 tsp baking soda",
+              "1/8 tsp salt",
+              "5 Tbsp butter",
+              "7 Tbsp unsweetened cocoa",
+              "2/3 cup granulated sugar",
+              "1/3 cup packed brown sugar",
+              "1/3 cup plain low-fat yogurt",
+              "1 tsp vanilla extract",
+              "Cooking spray",
+            ].join("\n"),
+            steps: [
+              "Preheat oven to 350°F.",
+              "Lightly spoon flour into a dry measuring cup; level with a knife. Combine flour, soda, and salt; set aside. Melt butter in a large saucepan over medium heat. Remove from heat; stir in cocoa powder and sugars (mixture will resemble coarse sand). Add yogurt and vanilla, stirring to combine. Add flour mixture, stirring until moist. Drop by level tablespoons 2 inches apart onto baking sheets coated with cooking spray.",
+              "Bake at 350°F for 8 to 10 minutes or until almost set. Cool on pans 2 to 3 minutes or until firm. Remove cookies from pans; cool on wire racks.",
+            ].join("\n"),
+            notes: "You can mix these incredibly easy, fudgy cookies right in the saucepan. When freshly baked, these thin cookies have crisp edges and chewy centers. You can make them with either Dutch process or natural unsweetened cocoa powder; we opted for the latter.\n\nPer cookie: Calories 78 (31% from fat); Fat 2.7g (sat 1.6g, mono 0.8g, poly 0.1g); Protein 1g; Carb 13.4g; Fiber 0.5g; Chol 7mg; Iron 0.5mg; Sodium 54mg; Calc 12mg.",
+            photo: "photos/cocoafudgenobakecookies.jpg",
+          },
+          {
+            id: "seed-chocolate-no-bake-cookies", favorite: false,
+            title: "Chocolate No-Bake Cookies", category: "cookies",
+            source: "Handwritten recipe card", time: "About 15 min (plus setting)", servings: "",
+            ingredients: [
+              "1/2 cup milk",
+              "2 cups sugar",
+              "6 Tbsp cocoa",
+              "1 cube (stick) margarine",
+              "3 cups oatmeal",
+              "1 Tbsp vanilla",
+            ].join("\n"),
+            steps: [
+              "Combine milk, sugar, cocoa, and margarine in a saucepan. Bring to a boil. Boil for 1 minute.",
+              "Remove from heat. Add oatmeal and vanilla; stir to combine.",
+              "Drop by spoonfuls onto waxed paper and let set.",
+            ].join("\n"),
+            notes: "The card ends after adding the oatmeal and vanilla; dropping onto waxed paper to set is the usual finish.",
+            photo: "photos/cocoafudgenobakecookies.jpg",
+          },
+          {
+            id: "seed-macadamia-butter-cookies-cranberries", favorite: false,
+            title: "Macadamia Butter Cookies with Dried Cranberries", category: "cookies",
+            source: "Cooking Light (magazine clipping)", time: "About 45 min", servings: "30 cookies",
+            ingredients: [
+              "2/3 cup macadamia nuts",
+              "1/2 cup granulated sugar",
+              "1/2 cup packed light brown sugar",
+              "1 tsp vanilla extract",
+              "1 large egg",
+              "1 1/4 cups all-purpose flour",
+              "1/2 tsp baking soda",
+              "1/4 tsp salt",
+              "1/8 tsp ground nutmeg",
+              "1/2 cup sweetened dried cranberries, chopped",
+              "1 Tbsp granulated sugar",
+            ].join("\n"),
+            steps: [
+              "Preheat oven to 375°F.",
+              "Place nuts in a food processor; process until smooth (about 2 minutes), scraping sides of bowl once. Combine macadamia butter, 1/2 cup granulated sugar, and brown sugar in a large bowl; beat with a mixer at medium speed. Add vanilla and egg; beat well.",
+              "Lightly spoon flour into dry measuring cups; level with a knife. Combine flour, baking soda, salt, and ground nutmeg, stirring with a whisk. Add flour mixture to sugar mixture; beat at low speed just until combined (mixture will be very thick). Stir in chopped cranberries. Chill 10 minutes.",
+              "Divide chilled dough into 30 equal portions; roll each portion into a ball. Place 1 Tbsp granulated sugar in a small bowl. Lightly press each ball into sugar; place each ball, sugar side up, on a baking sheet covered with parchment paper.",
+              "Gently press the top of each cookie with a fork. Dip the fork in water; gently press the top of each cookie again to form a crisscross pattern. Place 15 cookies on each of 2 baking sheets.",
+              "Bake cookies, 1 baking sheet at a time, at 375°F for 9 minutes or until golden. Remove cookies from pan; cool on a wire rack. Repeat procedure with remaining cookies.",
+            ].join("\n"),
+            notes: "We love these thick, satisfying cookies—as humble as peanut butter cookies but not as crumbly. Dried cranberries provide a slightly tart counterpoint to the macadamia nuts' richness. The dough is somewhat sticky; chilling it briefly makes handling easier.\n\nPer cookie: Calories 76 (30% from fat); Fat 2.5g (sat 0.4g, mono 1.8g, poly 0.1g); Protein 1g; Carb 13.2g; Fiber 0.6g; Chol 7mg; Iron 0.5mg; Sodium 44mg; Calc 7mg.",
+            photo: "photos/macadamiabuttercookiescranberries.jpg",
+          },
+          {
+            id: "seed-chocolate-caramel-oat-bars", favorite: false,
+            title: "Chocolate Caramel Oat Bars (by Susan)", category: "cookies",
+            source: "Susan", time: "About 45 min", servings: "1 (13 x 9-inch) pan",
+            ingredients: [
+              "14 oz package caramels",
+              "1/3 cup water",
+              "2 cups flour",
+              "2 cups quick-cook oats",
+              "1 cup brown sugar",
+              "1 cup melted butter",
+              "1/2 tsp baking soda",
+              "1/4 tsp salt",
+              "12 oz chocolate chips",
+            ].join("\n"),
+            steps: [
+              "Heat caramels and water over low heat until melted.",
+              "Preheat oven to 350°F.",
+              "Mix flour, oats, sugar, butter, baking soda, and salt. Reserve 1 cup for topping. Press remainder into an ungreased 13 x 9-inch pan. Bake 10 minutes.",
+              "Sprinkle baked layer with chocolate chips, drizzle with caramel, and sprinkle with the reserved topping. Bake about 15 minutes.",
+            ].join("\n"),
+            notes: "",
+            photo: "photos/chocolatecarameloatbars.jpg",
+          },
+          {
+            id: "seed-lemon-frosted-sugar-cookies", favorite: false,
+            title: "Lemon-Frosted Sugar Cookies", category: "cookies",
+            source: "Cooking Light (December 1998)", time: "About 5 hr (includes 4 hr chilling)", servings: "20 cookies",
+            ingredients: [
+              "COOKIES:",
+              "1 cup granulated sugar",
+              "1/2 cup stick margarine or butter, softened",
+              "1 large egg",
+              "1 large egg white",
+              "1 Tbsp fat-free milk",
+              "1 tsp grated lemon rind",
+              "1 tsp vanilla extract",
+              "2 cups all-purpose flour",
+              "1/4 cup toasted wheat germ",
+              "1 tsp baking powder",
+              "1/2 tsp baking soda",
+              "1/8 tsp salt",
+              "ICING:",
+              "2 cups powdered sugar",
+              "1 Tbsp fat-free milk",
+              "1 Tbsp fresh lemon juice",
+              "1/4 tsp vanilla extract",
+              "Food coloring (optional)",
+              "Assorted sugar sprinkles (optional)",
+            ].join("\n"),
+            steps: [
+              "To prepare cookies, beat granulated sugar and margarine in a large bowl at medium speed of a mixer until well blended (about 4 minutes). Add egg and next 4 ingredients (egg through 1 tsp vanilla), beating well. Lightly spoon flour into dry measuring cups; level with a knife. Combine flour and next 4 ingredients (flour through salt). Add flour mixture to sugar mixture, stirring well. Spoon dough onto plastic wrap; flatten to a 1 1/2-inch thickness. Cover tightly with plastic wrap; chill 4 hours or overnight.",
+              "Preheat oven to 400°F.",
+              "Roll dough to a 15 x 12-inch rectangle on a heavily floured surface. Cut dough into 20 (3-inch) squares using a sharp knife. Place cookies 2 inches apart on ungreased baking sheets. Bake at 400°F for 8 minutes or until golden. Immediately remove cookies from pans using a wide spatula, and cool on wire rack.",
+              "To prepare icing, combine powdered sugar, 1 Tbsp milk, lemon juice, and 1/4 tsp vanilla. Stir in food coloring, if desired. Spread about 2 tsp of the icing over each cookie, or place icing in a small zip-top plastic bag, snip a tiny hole in one corner, and drizzle icing over cookies. Sprinkle with assorted sugar sprinkles, if desired.",
+            ].join("\n"),
+            notes: "You may want to start this recipe early in the day because the dough requires at least 4 hours to chill.\n\nPer cookie: Calories 188 (24% from fat); Fat 5.1g (sat 1g, mono 2.1g, poly 1.6g); Protein 2.2g; Cholesterol 11mg; Calcium 21mg; Sodium 131mg; Fiber 0.6g; Iron 0.8mg; Carbohydrate 33.8g.",
+            photo: "photos/lemonfrostedsugarcookies.jpg",
+          },
         ];
 
         const $ = s => document.querySelector(s);
@@ -15102,6 +15292,8 @@
           // Cake recipes moved from Desserts to the new Cakes tab (only if still in Desserts).
           const TO_CAKES = ['seed-flourless-chocolate-cake', 'seed-german-chocolate-cake', 'seed-vasilopita', 'seed-lemon-bundt-cake'];
           list.forEach(r => { if (TO_CAKES.includes(r.id) && r.category === 'desserts') r.category = 'cakes'; });
+          // Chewy Ginger Molasses Cookies moved from Desserts to the new Cookies tab.
+          list.forEach(r => { if (r.id === 'seed-ginger-molasses-cookies' && r.category === 'desserts') r.category = 'cookies'; });
           // The short-lived Seafood tab was renamed Fish.
           list.forEach(r => { if (r.category === 'seafood') r.category = 'fish'; });
           // Give built-in recipes their printout photos once (if they don't already have one).
