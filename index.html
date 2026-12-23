@@ -215,10 +215,9 @@
 
       nav.tabs {
         display: flex;
+        flex-wrap: wrap;
         gap: 6px;
-        overflow-x: auto;
         padding: 16px 0 4px;
-        scrollbar-width: thin;
         border-bottom: 1px solid var(--border);
         margin-bottom: 16px;
       }
@@ -249,6 +248,54 @@
         padding: 1px 7px;
         border-radius: 99px;
         margin-left: 4px;
+      }
+
+      .tab-more {
+        position: relative;
+        flex: none;
+      }
+      .tab-more > .tab::after {
+        content: '▾';
+        margin-left: 6px;
+        font-size: 0.8em;
+      }
+      .tab-menu {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        z-index: 50;
+        min-width: 220px;
+        max-height: 70vh;
+        overflow-y: auto;
+        background: var(--surface, #fff);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        padding: 6px;
+      }
+      .tab-more:last-child .tab-menu {
+        left: auto;
+        right: 0;
+      }
+      .tab-menu[hidden] {
+        display: none;
+      }
+      .tab-menu .tab {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+        border-radius: 8px;
+        border-bottom: 0;
+      }
+      .tab-menu .tab .count {
+        margin-left: auto;
+      }
+      .tab-menu .tab:hover {
+        background: var(--surface-2);
+      }
+      .tab-menu .tab.active {
+        background: var(--cat-soft, var(--surface-2));
       }
 
       .toolbar {
@@ -924,6 +971,15 @@
           { id: 'vegetarian', label: 'Vegetarian', icon: '🥦' },
           { id: 'other',     label: 'Other',      icon: '📝' },
         ];
+        // The five main categories in the tab bar; each opens a dropdown of the categories inside it.
+        const GROUPS = [
+          { id: 'g-main',    label: 'Main Dishes',       icon: '🍲', cats: ['mains', 'poultry', 'meat', 'fish', 'vegetarian'] },
+          { id: 'g-sides',   label: 'Soups & Sides',     icon: '🥗', cats: ['soups', 'sides', 'breads', 'sauces'] },
+          { id: 'g-sweets',  label: 'Desserts & Baking', icon: '🍰', cats: ['desserts', 'cakes', 'cookies'] },
+          { id: 'g-world',   label: 'World & Holiday',   icon: '🌍', cats: ['jewish', 'chinese', 'indian', 'mexican', 'thanksgiving'] },
+          { id: 'g-more',    label: 'Breakfast & More',  icon: '🥞', cats: ['breakfast', 'drinks', 'kids', 'tips', 'other'] },
+        ];
+        const groupOf = id => GROUPS.find(g => g.id === id);
         const HOLIDAYS = ['Shabbat', 'Rosh Hashanah', 'Yom Kippur Break-Fast', 'Sukkot', 'Hanukkah',
                           'Purim', 'Passover', 'Shavuot', 'Everyday'];
 
@@ -16187,13 +16243,33 @@
         function renderTabs() {
           const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, 0]));
           recipes.forEach(r => counts[catOf(r.category).id]++);
-          const tabs = [{ id: 'all', label: 'All Recipes', icon: '📖' }, ...CATEGORIES];
-          $('#tabs').innerHTML = tabs.map(t => {
-            const n = t.id === 'all' ? recipes.length : counts[t.id];
-            return `<button class="tab ${t.id === tab ? 'active' : ''} ${t.id === 'jewish' ? 'jewish' : ''}" data-tab="${t.id}" ${t.id === 'all' ? '' : `data-cat="${t.id}"`} role="tab" aria-selected="${t.id === tab}">
-              ${t.icon} ${esc(t.label)}<span class="count">${n}</span></button>`;
+          const btn = (id, icon, label, n, extra = '') =>
+            `<button class="tab ${id === tab ? 'active' : ''} ${id === 'jewish' ? 'jewish' : ''}" data-tab="${id}" ${CATEGORIES.some(c => c.id === id) ? `data-cat="${id}"` : ''} role="tab" aria-selected="${id === tab}" ${extra}>
+              ${icon} ${esc(label)}<span class="count">${n}</span></button>`;
+          $('#tabs').innerHTML = btn('all', '📖', 'All Recipes', recipes.length) + GROUPS.map(g => {
+            const total = g.cats.reduce((sum, id) => sum + counts[id], 0);
+            const activeSub = g.cats.includes(tab) ? catOf(tab) : null;
+            const active = tab === g.id || activeSub;
+            return `<div class="tab-more" data-group="${g.id}">
+              <button type="button" class="tab group-btn ${active ? 'active' : ''}" ${activeSub ? `data-cat="${activeSub.id}"` : ''} aria-haspopup="true" aria-expanded="false">
+                ${g.icon} ${esc(g.label)}${activeSub ? ` › ${esc(activeSub.label)}` : ''}</button>
+              <div class="tab-menu" role="menu" hidden>
+                ${btn(g.id, g.icon, 'All ' + g.label, total)}
+                ${g.cats.map(id => { const c = catOf(id); return btn(c.id, c.icon, c.label, counts[c.id]); }).join('')}
+              </div>
+            </div>`;
           }).join('');
         }
+        function setMoreMenu(openGroup) {
+          document.querySelectorAll('#tabs .tab-more').forEach(el => {
+            const open = el.dataset.group === openGroup;
+            el.querySelector('.tab-menu').hidden = !open;
+            el.querySelector('.group-btn').setAttribute('aria-expanded', String(open));
+          });
+        }
+        const isGroupTab = () => !!groupOf(tab);
+        const inTab = r => tab === 'all' || (isGroupTab() ? groupOf(tab).cats.includes(catOf(r.category).id) : catOf(r.category).id === tab);
+        const tabLabel = () => isGroupTab() ? groupOf(tab).label : catOf(tab).label;
 
         function renderBanner() {
           const el = $('#jewishBanner');
@@ -16214,7 +16290,7 @@
           const q = $('#search').value.trim().toLowerCase();
           const favOnly = $('#favOnly').checked;
           let list = recipes.filter(r =>
-            (tab === 'all' || catOf(r.category).id === tab) &&
+            inTab(r) &&
             (tab !== 'jewish' || !holidayFilter || r.holiday === holidayFilter) &&
             (!favOnly || r.favorite) &&
             (!q || [r.title, r.ingredients, r.steps, r.notes, r.source, r.holiday].join(' ').toLowerCase().includes(q))
@@ -16243,10 +16319,10 @@
           const list = filtered();
           const grid = $('#grid');
           if (!list.length) {
-            const anyInTab = recipes.some(r => tab === 'all' || catOf(r.category).id === tab);
+            const anyInTab = recipes.some(inTab);
             grid.innerHTML = `<div class="empty"><div class="big">${tab === 'jewish' ? '✡' : '🍽️'}</div>
-              <p>${anyInTab ? 'No recipes match your search.' : `No ${tab === 'all' ? '' : esc(catOf(tab).label) + ' '}recipes yet.`}</p>
-              ${anyInTab ? '' : `<button class="btn primary" data-add>+ Add ${tab === 'all' ? 'your first' : 'a ' + esc(catOf(tab).label)} recipe</button>`}</div>`;
+              <p>${anyInTab ? 'No recipes match your search.' : `No ${tab === 'all' ? '' : esc(tabLabel()) + ' '}recipes yet.`}</p>
+              ${anyInTab ? '' : `<button class="btn primary" data-add>+ Add ${tab === 'all' ? 'your first' : 'a ' + esc(tabLabel())} recipe</button>`}</div>`;
             return;
           }
           grid.innerHTML = list.map(r => {
@@ -16259,7 +16335,7 @@
                   ${r.time ? `<span>⏱ ${esc(r.time)}</span>` : ''}
                   ${r.servings ? `<span>🍽 ${esc(r.servings)}</span>` : ''}
                 </div>
-                <div class="tags">${tab === 'all' ? `<span class="cat-pill">${c.icon} ${esc(c.label)}</span>` : ''}${jewishTags(r)}</div>
+                <div class="tags">${tab === 'all' || isGroupTab() ? `<span class="cat-pill">${c.icon} ${esc(c.label)}</span>` : ''}${jewishTags(r)}</div>
               </div></button>`;
           }).join('');
         }
@@ -16331,7 +16407,7 @@
           pendingPhoto = undefined;
           const r = id ? recipes.find(x => x.id === id) : null;
           $('#eTitle').textContent = r ? 'Edit recipe' : 'Add recipe';
-          const defaultCat = tab === 'all' ? 'jewish' : tab;
+          const defaultCat = tab === 'all' ? 'jewish' : isGroupTab() ? groupOf(tab).cats[0] : tab;
           const data = r || { category: defaultCat };
           for (const k of ['title','category','source','time','servings','holiday','kosher','ingredients','steps','notes']) {
             f.elements[k].value = data[k] ?? '';
@@ -16385,9 +16461,13 @@
         $('#catSelect').addEventListener('change', toggleJewishFields);
 
         $('#tabs').addEventListener('click', e => {
+          const gb = e.target.closest('.group-btn');
+          if (gb) { const el = gb.closest('.tab-more'); setMoreMenu(el.querySelector('.tab-menu').hidden ? el.dataset.group : null); return; }
           const b = e.target.closest('[data-tab]'); if (!b) return;
           tab = b.dataset.tab; holidayFilter = ''; render();
         });
+        document.addEventListener('click', e => { if (!e.target.closest('.tab-more')) setMoreMenu(null); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setMoreMenu(null); });
         $('#jewishBanner').addEventListener('click', e => {
           const b = e.target.closest('[data-holiday]'); if (!b) return;
           holidayFilter = b.dataset.holiday; renderBanner(); renderGrid();
@@ -16819,7 +16899,7 @@
             if (parsed.time) f.time.value = parsed.time;
             if (parsed.notes) f.notes.value = parsed.notes;
             const cat = guessCategory({}, parsed.title + ' ' + parsed.ingredients.join(' '));
-            if (cat && f.category.value !== cat && tab === 'all') { f.category.value = cat; toggleJewishFields(); }
+            if (cat && f.category.value !== cat && (tab === 'all' || isGroupTab())) { f.category.value = cat; toggleJewishFields(); }
             // Keep the picture with the recipe, like the printouts in the binder.
             try { pendingPhoto = await resizeImage(file); showPhotoPreview(pendingPhoto); } catch {}
             setScanStatus('✓ Recipe scanned! Scanning isn’t perfect — please check every line (especially amounts and fractions), fix anything that’s off, then press Save.', 'ok');
