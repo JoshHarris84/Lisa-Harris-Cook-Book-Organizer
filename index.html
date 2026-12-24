@@ -16296,10 +16296,10 @@
             (!q || [r.title, r.ingredients, r.steps, r.notes, r.source, r.holiday].join(' ').toLowerCase().includes(q))
           );
           const sort = $('#sort').value;
-          // Tips & guides always come first in every tab, then the chosen sort.
+          // Tips & guides go last on All Recipes and first in every other tab, then the chosen sort.
           const isTip = r => r.category === 'tips' || String(r.id || '').startsWith('seed-tip-');
           list.sort((a, b) =>
-            (isTip(b) - isTip(a)) ||
+            (tab === 'all' ? isTip(a) - isTip(b) : isTip(b) - isTip(a)) ||
             (sort === 'new' ? b.created - a.created :
             sort === 'fav' ? (b.favorite - a.favorite) || a.title.localeCompare(b.title) :
             a.title.localeCompare(b.title)));
