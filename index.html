@@ -499,6 +499,9 @@
         font-weight: 500;
         color: var(--muted);
       }
+      #photoField[hidden] {
+        display: none;
+      }
       label.inline {
         flex-direction: row;
         align-items: center;
@@ -928,7 +931,7 @@
               placeholder="Always doubled for Thanksgiving…"
             ></textarea>
           </label>
-          <label class="full"
+          <label id="photoField" class="full"
             >Photo <span class="hint">Optional</span>
             <input type="file" name="photo" accept="image/*" />
           </label>
@@ -16415,6 +16418,7 @@
           f.elements.category.value = data.category || defaultCat;
           f.elements.passover.checked = !!data.passover;
           f.elements.favorite.checked = !!data.favorite;
+          $('#photoField').hidden = !r; // only offered when editing, not when adding
           showPhotoPreview(r?.photo || '');
           toggleJewishFields();
           $('#importBox').hidden = !!r;
