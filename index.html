@@ -601,11 +601,19 @@
         cursor: zoom-out;
       }
       #photoFull {
-        display: block;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 12px;
         width: 100%;
         height: 100%;
         padding: 12px;
         box-sizing: border-box;
+      }
+      #photoFull img {
+        width: 100%;
+        height: 100%;
         object-fit: contain;
       }
       #photoDlg .btn {
@@ -883,7 +891,7 @@
 
     <!-- Full-size recipe photo -->
     <dialog id="photoDlg" aria-label="Recipe photo">
-      <img id="photoFull" alt="" />
+      <div id="photoFull"></div>
       <button type="button" class="btn" aria-label="Close photo">✕</button>
     </dialog>
 
@@ -16549,12 +16557,50 @@
         document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
         document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
+        // Recipe photos that are cropped to just the dish: the whole recipe page is in photos/full/.
+        const FULL_PAGES = Object.fromEntries(`
+          alfredosauce basmatibasilmint beefbeerbarleystew blueberrypowermuffins breeslentilsoup
+          broccolicheesesoup calzonedelights cauliflowerchowder chickenrollsole coldcucumbersoup cornchowder
+          creamyspinachmushroomenchiladas curriedbutternutroasted dippingoils fishtacostomatillo
+          flatbreadovendriedtomatoes fudgenuttorte goodmorningpizza grilledflatbreadstomatoesbasil
+          indianbasmatirice lebaneselayered lemonyorzosalad marinarasauce matzohbark milletcornsalad
+          momsbananabread naanallrecipes oatbranmuffins onthegochili pastaprimavera
+          pastaroastedbutternutsquash pastawatercressgoatcheese peachcuminsalad pesachasparagus pestopenne
+          quakeroatbranmuffins quickvegetarianchili raisinrosemaryryebread rajma ricenoodlestofubokchoy
+          risottosnappeasleeks southwesternriceandbeansalad spaghettiturkeymeatballs spicedbasmati
+          spicedcarrotsoup spinachquinoasalad springrisotto sushiricesalad swbeanstew tacoscarneasada
+          thaichickencoconutsoup thirdedbread tomatobasilsoup tomatomintquinoasalad triplecinnamonrolls
+          vegsoupdumplings wheatberrybread wheatberrysaladdriedfruit whitechickenchili wildmushroomsoup
+          wontonsoup wwbuttermilkpancakes yellowpeppersoup zippyblackbeanburritos
+        `.trim().split(/\s+/).map(n => [n, [n]]));
+        Object.assign(FULL_PAGES, { // pages shared by two recipes, and recipes with a second page
+          gazpacho: ['chickenrollsole'],
+          spicyshrimptacosoriginal: ['spicyshrimptacosoriginal', 'spicyshrimptacosoriginal-2'],
+          spinachpearsalad: ['cauliflowerchowder'],
+          steaktacoslimemayo: ['fishtacostomatillo'],
+          turkeyapplepita: ['cornchowder'],
+          vietnamesenoodlebowlschicken: ['vietnamesenoodlebowlschicken', 'vietnamesenoodlebowlschicken-2'],
+          vietnamesespringrolls: ['vietnamesespringrolls', 'vietnamesespringrolls-2'],
+        });
+        const fullPhotos = src => {
+          // This recipe borrows the Garden Vegetable Gazpacho photo, but isn't on that page.
+          if (viewingId === 'seed-gazpacho') return [src];
+          const name = src.match(/^photos\/([\w-]+)\.jpg$/)?.[1];
+          return Object.hasOwn(FULL_PAGES, name ?? '') ? FULL_PAGES[name].map(n => `photos/full/${n}.jpg`) : [src];
+        };
+
         // Click the recipe photo to see all of it; click anywhere (or press Esc) to go back.
         $('#photoDlg').addEventListener('click', () => $('#photoDlg').close());
         $('#vBody').addEventListener('click', e => {
           if (e.target.closest('.view-photo')) {
-            $('#photoFull').src = $('#vBody .view-img').src;
-            $('#photoFull').alt = `Photo of ${$('#vTitle').textContent}`;
+            const small = $('#vBody .view-img').getAttribute('src');
+            $('#photoFull').replaceChildren(...fullPhotos(small).map(src => {
+              const img = new Image();
+              img.alt = `Photo of ${$('#vTitle').textContent}`;
+              img.onerror = () => { img.onerror = null; img.src = small; };
+              img.src = src;
+              return img;
+            }));
             $('#photoDlg').showModal();
             return;
           }
