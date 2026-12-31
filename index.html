@@ -579,6 +579,41 @@
         border-radius: 12px;
         margin-bottom: 14px;
       }
+      .view-photo {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        border-radius: 12px;
+        cursor: zoom-in;
+      }
+      /* Whole photo, fitted to the screen */
+      #photoDlg {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+        background: rgba(20, 14, 8, 0.92);
+        overflow: hidden;
+        cursor: zoom-out;
+      }
+      #photoFull {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        object-fit: contain;
+      }
+      #photoDlg .btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--surface);
+      }
       .view-cols {
         display: grid;
         grid-template-columns: 1fr 1.5fr;
@@ -844,6 +879,12 @@
         <button class="btn" id="vFav"></button>
         <button class="btn primary" id="vEdit">Edit</button>
       </div>
+    </dialog>
+
+    <!-- Full-size recipe photo -->
+    <dialog id="photoDlg" aria-label="Recipe photo">
+      <img id="photoFull" alt="" />
+      <button type="button" class="btn" aria-label="Close photo">✕</button>
     </dialog>
 
     <!-- Add / edit recipe -->
@@ -16377,7 +16418,7 @@
           const ing = lines(r.ingredients), steps = lines(r.steps);
           viewScale = 1;
           $('#vBody').innerHTML = `
-            ${r.photo ? `<img class="view-img" src="${r.photo}" alt="">` : ''}
+            ${r.photo ? `<button type="button" class="view-photo" title="See the whole picture" aria-label="See the whole picture"><img class="view-img" src="${r.photo}" alt=""></button>` : ''}
             <div class="meta">
               <span class="cat-pill">${c.icon} ${esc(c.label)}</span>
               ${r.time ? `<span>⏱ ${esc(r.time)}</span>` : ''}
@@ -16508,7 +16549,15 @@
         document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
         document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
+        // Click the recipe photo to see all of it; click anywhere (or press Esc) to go back.
+        $('#photoDlg').addEventListener('click', () => $('#photoDlg').close());
         $('#vBody').addEventListener('click', e => {
+          if (e.target.closest('.view-photo')) {
+            $('#photoFull').src = $('#vBody .view-img').src;
+            $('#photoFull').alt = `Photo of ${$('#vTitle').textContent}`;
+            $('#photoDlg').showModal();
+            return;
+          }
           const btn = e.target.closest('[data-scale]');
           if (btn) {
             const i = SCALES.indexOf(viewScale) + Number(btn.dataset.scale);
