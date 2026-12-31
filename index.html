@@ -16525,7 +16525,8 @@
         // ---------- import from a website ----------
         // Most recipe sites embed schema.org "Recipe" data (JSON-LD) for Google; we read that.
         // Browsers block reading other sites directly (CORS), and many recipe sites block bots,
-        // so after a direct try we go through reader/proxy services that fetch the page for us.
+        // so after a direct try we ask the site's WordPress API (which browsers may read), and
+        // then go through reader/proxy services that fetch the page for us.
         const PAGE_ROUTES = [
           u => [u],
           u => [`https://r.jina.ai/${u}`, { headers: { 'X-Return-Format': 'html' } }],
@@ -16536,6 +16537,9 @@
         async function fetchVia(url, as = 'text') {
           let lastErr;
           for (const route of as === 'blob' ? IMAGE_ROUTES : PAGE_ROUTES) {
+            if (route === PAGE_ROUTES[1]) {
+              try { return await fetchWordPress(url); } catch { /* not WordPress — try the readers */ }
+            }
             const [target, opts = {}] = route(url);
             const ctl = new AbortController();
             const timer = setTimeout(() => ctl.abort(), 25000);
@@ -16554,6 +16558,79 @@
             finally { clearTimeout(timer); }
           }
           throw lastErr || new Error('Could not load page');
+        }
+
+        // Most recipe blogs run WordPress, whose public API browsers are allowed to read directly.
+        // It returns the post's HTML without the JSON-LD, so read the recipe card (WP Recipe Maker
+        // or Tasty Recipes) and hand back a small page with equivalent schema.org data.
+        async function fetchWordPress(url) {
+          const { origin, pathname } = new URL(url);
+          const slug = pathname.split('/').filter(Boolean).pop();
+          if (!slug) throw new Error('Not a recipe link');
+          const ctl = new AbortController();
+          const timer = setTimeout(() => ctl.abort(), 15000);
+          let post;
+          try {
+            const res = await fetch(`${origin}/wp-json/wp/v2/posts?slug=${slug}`, { signal: ctl.signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            post = (await res.json())?.[0];
+          } finally { clearTimeout(timer); }
+
+          const doc = new DOMParser().parseFromString(post?.content?.rendered || '', 'text/html');
+          const card = doc.querySelector('.wprm-recipe-container, .tasty-recipes');
+          if (!card) throw new Error('No recipe card');
+          const wprm = card.matches('.wprm-recipe-container');
+          const pre = wprm ? '.wprm-recipe-' : '.tasty-recipes-';
+          const clean = el => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+          const text = (sel, root = card) => clean(root.querySelector(sel));
+          const list = sel => [...card.querySelectorAll(sel)];
+          const duration = part => {
+            // WP Recipe Maker repeats the unit for screen readers ("1 hour hour"), which is harmless here
+            const t = wprm
+              ? list(`${pre}${part}_time`).map(clean).join(' ')
+              : text(`${pre}${part}-time`);
+            const n = unit => +(t.match(new RegExp(`(\\d+(?:\\.\\d+)?)\\s*${unit}`, 'i'))?.[1] || 0);
+            return `PT${n('d(?:ay)?') * 24 + n('h(?:ou)?r?')}H${n('m(?:in)?')}M`;
+          };
+          const lines = sel => list(sel).map(el => /^H\d$/.test(el.tagName) || el.matches('.wprm-recipe-group-name')
+            ? clean(el).replace(/:?$/, ':') : clean(el)).filter(l => l && l !== ':');
+
+          const recipe = {
+            '@type': 'Recipe',
+            name: text(wprm ? `${pre}name` : `${pre}title`) || post.title?.rendered,
+            description: text(wprm ? `${pre}summary` : `${pre}description-body`),
+            author: text(wprm ? `${pre}author` : `${pre}author-name`) || post.yoast_head_json?.author,
+            recipeYield: [text(`${pre}servings`), text(`${pre}servings-unit`), text(`${pre}yield`)].filter(Boolean).join(' '),
+            prepTime: duration('prep'), cookTime: duration('cook'), totalTime: duration('total'),
+            recipeCategory: text(wprm ? `${pre}course` : `${pre}category`),
+            recipeCuisine: text(`${pre}cuisine`),
+            recipeIngredient: wprm
+              ? list('li.wprm-recipe-ingredient').map(li => {
+                  const part = k => text(`${pre}ingredient-${k}`, li);
+                  const notes = part('notes');
+                  return [part('amount'), part('unit'), part('name'), notes && `(${notes})`].filter(Boolean).join(' ');
+                })
+              : list(`${pre}ingredients-body li`).map(clean),
+            recipeInstructions: wprm
+              ? lines(`${pre}instructions-container .wprm-recipe-group-name, ${pre}instruction-text`)
+              : lines(`${pre}instructions-body :is(h3, h4, h5, li)`),
+            image: card.querySelector(`${pre}image a[href*="/uploads/"]`)?.href || card.querySelector(`${pre}image img`)?.src,
+          };
+          if (!recipe.recipeIngredient.length && !recipe.recipeInstructions.length) throw new Error('Empty recipe card');
+
+          const page = document.implementation.createHTMLDocument('');
+          const addMeta = (property, content) => {
+            if (!content) return;
+            const m = page.createElement('meta');
+            m.setAttribute('property', property); m.content = content; page.head.append(m);
+          };
+          addMeta('og:site_name', post.yoast_head_json?.og_site_name);
+          addMeta('og:image', post.yoast_head_json?.og_image?.[0]?.url);
+          const sc = page.createElement('script');
+          sc.type = 'application/ld+json';
+          sc.textContent = JSON.stringify(recipe).replace(/</g, '\\u003c');
+          page.head.append(sc);
+          return page.documentElement.outerHTML;
         }
 
         function setImportStatus(msg, kind = '') {
