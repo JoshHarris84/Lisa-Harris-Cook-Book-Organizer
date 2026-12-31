@@ -616,6 +616,19 @@
         height: 100%;
         object-fit: contain;
       }
+      /* Phones: stack several pages at full width and scroll between them */
+      @media (orientation: portrait) {
+        #photoFull:has(img + img) {
+          display: block;
+          overflow-y: auto;
+        }
+        #photoFull img + img,
+        #photoFull img:has(+ img) {
+          display: block;
+          height: auto;
+          margin-bottom: 12px;
+        }
+      }
       #photoDlg .btn {
         position: absolute;
         top: 12px;
@@ -16571,22 +16584,28 @@
           spicedcarrotsoup spinachquinoasalad springrisotto sushiricesalad swbeanstew tacoscarneasada
           thaichickencoconutsoup thirdedbread tomatobasilsoup tomatomintquinoasalad triplecinnamonrolls
           vegsoupdumplings wheatberrybread wheatberrysaladdriedfruit whitechickenchili wildmushroomsoup
-          wontonsoup wwbuttermilkpancakes yellowpeppersoup zippyblackbeanburritos
+          wontonsoup wwbuttermilkpancakes yellowpeppersoup zippyblackbeanburritos pecans butternaan spicyshrimptacosoriginal vietnamesenoodlebowlschicken vietnamesespringrolls
         `.trim().split(/\s+/).map(n => [n, [n]]));
-        Object.assign(FULL_PAGES, { // pages shared by two recipes, and recipes with a second page
+        Object.assign(FULL_PAGES, { // pages shared by two recipes
           gazpacho: ['chickenrollsole'],
-          spicyshrimptacosoriginal: ['spicyshrimptacosoriginal', 'spicyshrimptacosoriginal-2'],
           spinachpearsalad: ['cauliflowerchowder'],
           steaktacoslimemayo: ['fishtacostomatillo'],
           turkeyapplepita: ['cornchowder'],
-          vietnamesenoodlebowlschicken: ['vietnamesenoodlebowlschicken', 'vietnamesenoodlebowlschicken-2'],
-          vietnamesespringrolls: ['vietnamesespringrolls', 'vietnamesespringrolls-2'],
         });
+        // Recipes with another picture (second page, back of the card, or another copy): photos/full/<name>-2.jpg
+        const SECOND_PAGES = new Set(`
+          15minuteonepotdhal brusselssproutspecans classicangelfoodcake curriedbutternutsquashsoup
+          easychickenshawarmabowls kahluacreamyfudge oakplankedpeppercorntuna raspberryrhubarbpie saagpaneer
+          spicyshrimptacosoriginal tip-apples tip-grains tip-tomatoes vietnamesenoodlebowlschicken
+          vietnamesespringrolls
+        `.trim().split(/\s+/));
         const fullPhotos = src => {
           // This recipe borrows the Garden Vegetable Gazpacho photo, but isn't on that page.
           if (viewingId === 'seed-gazpacho') return [src];
           const name = src.match(/^photos\/([\w-]+)\.jpg$/)?.[1];
-          return Object.hasOwn(FULL_PAGES, name ?? '') ? FULL_PAGES[name].map(n => `photos/full/${n}.jpg`) : [src];
+          const pages = Object.hasOwn(FULL_PAGES, name ?? '') ? FULL_PAGES[name].map(n => `photos/full/${n}.jpg`) : [src];
+          if (SECOND_PAGES.has(name)) pages.push(`photos/full/${name}-2.jpg`);
+          return pages;
         };
 
         // Click the recipe photo to see all of it; click anywhere (or press Esc) to go back.
