@@ -579,6 +579,17 @@
         border-radius: 12px;
         margin-bottom: 14px;
       }
+      #photoPreview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      #photoPreview img {
+        display: block;
+        max-width: 180px;
+        border-radius: 10px;
+        margin-bottom: 6px;
+      }
       .view-photo {
         display: block;
         width: 100%;
@@ -927,10 +938,10 @@
             <span class="hint" id="importStatus" aria-live="polite"></span>
           </div>
           <div class="import-box full" id="scanBox">
-            <label for="scanInput">📷 Scan a recipe photo <span class="hint">Take a picture of a recipe card, clipping or cookbook page and we'll type it in for you</span></label>
+            <label for="scanInput">📷 Scan recipe photos <span class="hint">Take a picture of a recipe card, clipping or cookbook page and we'll type it in for you. More than one page? Choose all the pictures together, in order.</span></label>
             <div class="import-row">
-              <label class="btn primary scan-btn">Take or choose photo
-                <input id="scanInput" type="file" accept="image/*" hidden />
+              <label class="btn primary scan-btn">Take or choose photos
+                <input id="scanInput" type="file" accept="image/*" multiple hidden />
               </label>
             </div>
             <span class="hint" id="scanStatus" aria-live="polite"></span>
@@ -996,8 +1007,8 @@
             ></textarea>
           </label>
           <label id="photoField" class="full"
-            >Photo <span class="hint">Optional</span>
-            <input type="file" name="photo" accept="image/*" />
+            >Photos <span class="hint">Optional. You can choose more than one; new choices replace the current photos</span>
+            <input type="file" name="photo" accept="image/*" multiple />
           </label>
           <div class="full" id="photoPreview"></div>
           <label class="inline full"
@@ -16313,7 +16324,7 @@
         function save() {
           try { localStorage.setItem(STORE_KEY, JSON.stringify(recipes)); return true; }
           catch (e) {
-            alert('Could not save — your browser storage may be full (photos take up the most space). Try a smaller photo.');
+            alert('Could not save — your browser storage may be full (photos take up the most space). Try fewer or smaller photos.');
             return false;
           }
         }
@@ -16324,7 +16335,9 @@
         let editingId = null;
         let viewingId = null;
         let viewScale = 1;
-        let pendingPhoto = null; // undefined = unchanged, '' = removed, dataURL = new
+        let pendingPhotos; // undefined = unchanged, [] = removed, otherwise the new list (first one is the cover)
+        // The cover is r.photo; any further pictures are in r.morePhotos.
+        const photosOf = r => [r?.photo, ...(r?.morePhotos || [])].filter(Boolean);
 
         // ---------- render ----------
         function renderTabs() {
@@ -16439,7 +16452,7 @@
           const ing = lines(r.ingredients), steps = lines(r.steps);
           viewScale = 1;
           $('#vBody').innerHTML = `
-            ${r.photo ? `<button type="button" class="view-photo" title="See the whole picture" aria-label="See the whole picture"><img class="view-img" src="${r.photo}" alt=""></button>` : ''}
+            ${r.photo ? `<button type="button" class="view-photo" title="See the whole picture" aria-label="See the whole picture"><img class="view-img" src="${r.photo}" alt="">${r.morePhotos?.length ? `<span class="hint">📷 ${r.morePhotos.length + 1} pictures. Tap to see them all</span>` : ''}</button>` : ''}
             <div class="meta">
               <span class="cat-pill">${c.icon} ${esc(c.label)}</span>
               ${r.time ? `<span>⏱ ${esc(r.time)}</span>` : ''}
@@ -16491,7 +16504,7 @@
           const f = $('#form');
           f.reset();
           editingId = id || null;
-          pendingPhoto = undefined;
+          pendingPhotos = undefined;
           const r = id ? recipes.find(x => x.id === id) : null;
           $('#eTitle').textContent = r ? 'Edit recipe' : 'Add recipe';
           const defaultCat = tab === 'all' ? 'jewish' : isGroupTab() ? groupOf(tab).cats[0] : tab;
@@ -16503,7 +16516,7 @@
           f.elements.passover.checked = !!data.passover;
           f.elements.favorite.checked = !!data.favorite;
           $('#photoField').hidden = !r; // only offered when editing, not when adding
-          showPhotoPreview(r?.photo || '');
+          showPhotoPreview(photosOf(r));
           toggleJewishFields();
           $('#importBox').hidden = !!r;
           $('#importUrl').value = '';
@@ -16515,10 +16528,9 @@
           f.elements.title.focus();
         }
 
-        function showPhotoPreview(src) {
-          $('#photoPreview').innerHTML = src
-            ? `<img src="${src}" alt="" style="max-width:180px;border-radius:10px;display:block;margin-bottom:6px">
-               <button type="button" class="btn danger" id="removePhoto">Remove photo</button>` : '';
+        function showPhotoPreview(photos) {
+          $('#photoPreview').innerHTML = photos.map((src, i) => `<div><img src="${src}" alt="Photo ${i + 1}">
+               <button type="button" class="btn danger" data-remove-photo="${i}">Remove photo</button></div>`).join('');
         }
 
         function toggleJewishFields() {
@@ -16613,7 +16625,7 @@
         $('#vBody').addEventListener('click', e => {
           if (e.target.closest('.view-photo')) {
             const small = $('#vBody .view-img').getAttribute('src');
-            $('#photoFull').replaceChildren(...fullPhotos(small).map(src => {
+            $('#photoFull').replaceChildren(...[...fullPhotos(small), ...photosOf(recipes.find(x => x.id === viewingId)).slice(1)].map(src => {
               const img = new Image();
               img.alt = `Photo of ${$('#vTitle').textContent}`;
               img.onerror = () => { img.onerror = null; img.src = small; };
@@ -16648,12 +16660,16 @@
         });
 
         $('#form').elements.photo.addEventListener('change', async e => {
-          const file = e.target.files[0]; if (!file) return;
-          try { pendingPhoto = await resizeImage(file); showPhotoPreview(pendingPhoto); }
-          catch { alert('Sorry, that image could not be read.'); }
+          const files = [...e.target.files]; if (!files.length) return;
+          try { pendingPhotos = await Promise.all(files.map(f => resizeImage(f))); showPhotoPreview(pendingPhotos); }
+          catch { alert('Sorry, one of those images could not be read.'); }
         });
         $('#photoPreview').addEventListener('click', e => {
-          if (e.target.id === 'removePhoto') { pendingPhoto = ''; $('#form').elements.photo.value = ''; showPhotoPreview(''); }
+          const btn = e.target.closest('[data-remove-photo]'); if (!btn) return;
+          const current = pendingPhotos ?? photosOf(recipes.find(x => x.id === editingId));
+          pendingPhotos = current.filter((_, i) => i !== Number(btn.dataset.removePhoto));
+          $('#form').elements.photo.value = '';
+          showPhotoPreview(pendingPhotos);
         });
 
         // ---------- import from a website ----------
@@ -16945,11 +16961,11 @@
 
             if (data.image) {
               try {
-                pendingPhoto = await resizeImage(await fetchVia(data.image, 'blob'));
+                pendingPhotos = [await resizeImage(await fetchVia(data.image, 'blob'))];
               } catch {
-                pendingPhoto = data.image; // couldn't copy it — link to the site's photo instead
+                pendingPhotos = [data.image]; // couldn't copy it — link to the site's photo instead
               }
-              showPhotoPreview(pendingPhoto);
+              showPhotoPreview(pendingPhotos);
             }
           } catch (e) {
             setImportStatus("Sorry, couldn't get a recipe from that page. Check the link — or the site may block importing, in which case copy and paste the recipe in below.", 'error');
@@ -17090,22 +17106,29 @@
         }
 
         $('#scanInput').addEventListener('change', async e => {
-          const file = e.target.files[0]; if (!file) return;
+          const files = [...e.target.files]; if (!files.length) return;
+          const many = files.length > 1;
           const btn = $('#scanInput').closest('.scan-btn');
           btn.classList.add('busy');
           try {
             setScanStatus('Getting the text reader ready… (the first time can take a minute)');
             const Tesseract = await loadTesseract();
-            const canvas = await prepareForOcr(file);
-            setScanStatus('Reading the recipe… 0%');
-            const { data } = await Tesseract.recognize(canvas, 'eng', {
-              logger: m => {
-                if (m.status === 'recognizing text') setScanStatus(`Reading the recipe… ${Math.round(m.progress * 100)}%`);
-              },
-            });
-            const parsed = parseRecipeText(data.text || '');
+            const pages = [];
+            for (const [i, file] of files.entries()) {
+              const label = many ? `Reading picture ${i + 1} of ${files.length}…` : 'Reading the recipe…';
+              setScanStatus(`${label} 0%`);
+              const { data } = await Tesseract.recognize(await prepareForOcr(file), 'eng', {
+                logger: m => {
+                  if (m.status === 'recognizing text') setScanStatus(`${label} ${Math.round(m.progress * 100)}%`);
+                },
+              });
+              pages.push(data);
+            }
+            // A picture of the finished dish only gives gibberish text, so leave it out of the recipe.
+            const readable = many ? pages.filter(p => p.confidence >= 40) : pages;
+            const parsed = parseRecipeText((readable.length ? readable : pages).map(p => p.text || '').join('\n'));
             if (!parsed.ingredients.length && !parsed.steps.length) {
-              setScanStatus("Couldn't make out a recipe in that photo. Try again in good light, holding the phone straight over the page and filling the screen with the recipe.", 'error');
+              setScanStatus(`Couldn't make out a recipe in ${many ? 'those photos' : 'that photo'}. Try again in good light, holding the phone straight over the page and filling the screen with the recipe.`, 'error');
               return;
             }
             const f = $('#form').elements;
@@ -17117,8 +17140,8 @@
             if (parsed.notes) f.notes.value = parsed.notes;
             const cat = guessCategory({}, parsed.title + ' ' + parsed.ingredients.join(' '));
             if (cat && f.category.value !== cat && (tab === 'all' || isGroupTab())) { f.category.value = cat; toggleJewishFields(); }
-            // Keep the picture with the recipe, like the printouts in the binder.
-            try { pendingPhoto = await resizeImage(file); showPhotoPreview(pendingPhoto); } catch {}
+            // Keep the pictures with the recipe, like the printouts in the binder.
+            try { pendingPhotos = await Promise.all(files.map(f => resizeImage(f))); showPhotoPreview(pendingPhotos); } catch {}
             setScanStatus('✓ Recipe scanned! Scanning isn’t perfect — please check every line (especially amounts and fractions), fix anything that’s off, then press Save.', 'ok');
           } catch (err) {
             console.warn(err);
@@ -17134,6 +17157,7 @@
           const f = e.target.elements;
           const existing = editingId ? recipes.find(x => x.id === editingId) : null;
           const isJewish = f.category.value === 'jewish';
+          const photos = pendingPhotos ?? photosOf(existing);
           const r = {
             id: existing?.id || crypto.randomUUID(),
             created: existing?.created || Date.now(),
@@ -17149,7 +17173,8 @@
             steps: f.steps.value,
             notes: f.notes.value,
             favorite: f.favorite.checked,
-            photo: pendingPhoto === undefined ? (existing?.photo || '') : pendingPhoto,
+            photo: photos[0] || '',
+            morePhotos: photos.slice(1),
           };
           if (!r.title) return;
           const before = recipes;
